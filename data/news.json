@@ -1,8 +1,43 @@
 {
-  "lastUpdated": "2026-11-30T03:33:16.783749+00:00",
+  "lastUpdated": "2026-11-30T23:28:28.533407+00:00",
   "dailyDate": "2026-11-30",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261130-dfa312e8",
+      "title": "华盛顿州成为美国首个通过空调转热泵住宅节能规范的州",
+      "titleOriginal": "Sierra Club Responds: Washington Becomes First State to Adopt Air Conditioner-to-Heat Pump Residential Energy Code",
+      "summary": "华盛顿州率先通过住宅空调转热泵节能规范，将推动建筑电气化，利好中国保温材料出口。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "US",
+      "region": "北美",
+      "source": "CleanTechnica",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNVUlKcGZtWEd3STRrMGJqRTF6QUo4VTdNWENlMG9xSlIzR1hGR3hNVkh0bEN3cjVxblJlYnBpd00zOHFSbl9LZXNFUW9ILWhMVlJBdFhRVnlzUllsUmdFSVU4enN0Y0VXblJxMEJjQ1JfQW4tV240US1mbXFYbU05cEhwQjZlM1pNNUFzRGhFV3V4bE9TSVhyeUx3V19fRnF5ZUdtTXdpTmh0ejBLT1hCTnI4ekJmUUJjS3NPb3R1YWwyS3kzUjVZMHdQbklKZU9TdzhhcHBrUkJUUDd3SkpUaTNmTjlBZw?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-11-30",
+      "score": 65,
+      "substance": "high",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "节能标准升级，或带动保温需求",
+      "dimensions": {
+        "relevance": 20,
+        "authority": 10,
+        "timeliness": 20,
+        "businessValue": 8,
+        "marketImpact": 7
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注美国各州建筑节能规范跟进趋势"
+    },
     {
       "id": "20261127-0b50183b",
       "title": "Rockwool 2026年前三季度销售额28.2亿欧元，同比增长4%",
