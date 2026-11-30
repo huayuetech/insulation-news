@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-29T18:45:51.785880+00:00",
-  "dailyDate": "2026-11-29",
+  "lastUpdated": "2026-11-30T03:33:16.783749+00:00",
+  "dailyDate": "2026-11-30",
   "totalSources": 13,
   "items": [
     {
@@ -1457,76 +1457,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "印度建筑节能市场机会分析"
-    },
-    {
-      "id": "20261030-fa7d7333",
-      "title": "Masterplast 2026年前三季度销售额增长24%",
-      "titleOriginal": "Masterplast raises sales in first nine months of 2026",
-      "summary": "匈牙利保温材料商Masterplast销售额达1.37亿欧元，利润翻倍，显示欧洲市场需求强劲。",
-      "category": "企业展会",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "HU",
-      "region": "全球",
-      "source": "Global Insulation",
-      "sourceUrl": "https://www.globalinsulation.com/news/2251-masterplast-raises-sales-in-first-nine-months-of-2026",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-10-30",
-      "score": 79,
-      "substance": "high",
-      "featured": true,
-      "impact": "medium",
-      "impactNote": "欧洲同行增长印证市场景气，竞争加剧",
-      "dimensions": {
-        "relevance": 25,
-        "authority": 16,
-        "timeliness": 20,
-        "businessValue": 10,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "欧洲保温材料龙头业绩增长信号"
-    },
-    {
-      "id": "20261030-bae47562",
-      "title": "专家警告：不要让能源生命线成为越南增长瓶颈",
-      "titleOriginal": "Do not let energy lifeline become bottleneck to growth: expert",
-      "summary": "越南能源专家分析GDP增长目标下的能源供应规模，暗示建筑节能与保温材料需求将上升。",
-      "category": "技术观点",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "VN",
-      "region": "东南亚",
-      "source": "The Investor (Vietnam)",
-      "sourceUrl": "https://theinvestor.vn/do-not-let-energy-lifeline-become-bottleneck-to-growth-expert-d20196.html",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-10-30",
-      "score": 60,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "越南基建与能源效率议题利好保温材料出口",
-      "dimensions": {
-        "relevance": 20,
-        "authority": 16,
-        "timeliness": 20,
-        "businessValue": 8,
-        "marketImpact": 6
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "越南能源瓶颈与建筑保温市场机会"
     }
   ]
 }
