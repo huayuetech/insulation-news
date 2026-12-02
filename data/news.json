@@ -1,8 +1,43 @@
 {
-  "lastUpdated": "2026-12-01T10:59:17.590670+00:00",
-  "dailyDate": "2026-12-01",
+  "lastUpdated": "2026-12-02T08:05:05.504276+00:00",
+  "dailyDate": "2026-12-02",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261202-6996c120",
+      "title": "越南政府要求扫清乌门II火电项目障碍",
+      "titleOriginal": "Vietnam government seeks to remove hurdles to O Mon II thermal power plant project",
+      "summary": "越南政府推动乌门II火电项目，可能带动保温材料需求，利好中国出口商跟进。",
+      "category": "工程应用",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "VN",
+      "region": "东南亚",
+      "source": "The Investor (Vietnam)",
+      "sourceUrl": "https://theinvestor.vn/vietnam-government-seeks-to-remove-hurdles-to-o-mon-ii-thermal-power-plant-project-d20570.html",
+      "sourceTier": "T2",
+      "sourceType": "行业媒体",
+      "date": "2026-12-02",
+      "score": 76,
+      "substance": "high",
+      "featured": true,
+      "impact": "medium",
+      "impactNote": "火电项目推进将增加保温材料采购",
+      "dimensions": {
+        "relevance": 22,
+        "authority": 16,
+        "timeliness": 20,
+        "businessValue": 10,
+        "marketImpact": 8
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注越南火电项目保温材料招标"
+    },
     {
       "id": "20261130-dfa312e8",
       "title": "华盛顿州成为美国首个通过空调转热泵住宅节能规范的州",
@@ -1457,41 +1492,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注马来西亚MEPS对保温材料间接需求"
-    },
-    {
-      "id": "20261101-18faea19",
-      "title": "建筑能效可削减印度冷却需求",
-      "titleOriginal": "Building Energy Efficiency Can Cut India’s Cooling Demand",
-      "summary": "印度建筑节能潜力巨大，利好华跃出口玻璃棉、岩棉等保温材料至印度市场。",
-      "category": "工程应用",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "IN",
-      "region": "南亚",
-      "source": "Urban Acres",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2dxZlc5Uy1xRHYwWFFXM2tTVlBvcUh1eUhUWHJndnpYeWppbE4zSjlaWktyOXcyZWJKbWctY3hhLW42SllXNFhRd05uVGthNWgwSEVVUFBXN0pjUGVsalNKQ0lkLTZ0dzJ6cWFOdDh2QUlxR1hPaURUX2FwRkFZT3p5TjNiclhSRm5xS1lB?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-01",
-      "score": 66,
-      "substance": "medium",
-      "featured": false,
-      "impact": "high",
-      "impactNote": "印度节能政策推动保温材料需求增长",
-      "dimensions": {
-        "relevance": 28,
-        "authority": 10,
-        "timeliness": 18,
-        "businessValue": 12,
-        "marketImpact": 10
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "印度建筑节能市场机会分析"
     }
   ]
 }
