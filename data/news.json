@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-02T17:37:17.314792+00:00",
-  "dailyDate": "2026-12-02",
+  "lastUpdated": "2026-12-03T12:42:51.770883+00:00",
+  "dailyDate": "2026-12-03",
   "totalSources": 13,
   "items": [
     {
@@ -1425,73 +1425,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注STEICO管理层变动对供应链影响"
-    },
-    {
-      "id": "20261102-6e604efa",
-      "title": "Fibraterre 获 180 万欧元融资，扩大麦秆保温材料生产",
-      "titleOriginal": "Fibraterre raises €1.8 million to scale wheat straw insulation",
-      "summary": "欧洲初创公司获资研发麦秆保温材料，对华跃的玻璃棉、岩棉构成替代竞争，需关注其技术进展。",
-      "category": "产品与材料",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "EU",
-      "region": "欧洲",
-      "source": "Dealroom",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQUtPNkU4am5DUzFTb3hpZnFsaWJObnFvWDZXMGtyY0FQOEtzQUtlNnpGSl9MNjRrbEI3Qno5OTcyU0VtRFByZ1AtX1BiYWVORzl5UDlvaG43eFlkVU9aMXJUdmpQN01jWXR1VmpLUkRrRG9UZHJEcVVOdVRwVDNKTk45bTBpRDhydGZvT1FTR0QzQTZqeWItQjlqOA?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-02",
-      "score": 71,
-      "substance": "high",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "生物基保温材料可能抢占传统矿棉市场",
-      "dimensions": {
-        "relevance": 25,
-        "authority": 10,
-        "timeliness": 20,
-        "businessValue": 8,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注欧洲生物基保温材料竞争动态"
-    },
-    {
-      "id": "20261102-1d3ea0e3",
-      "title": "马来西亚2026版MEPS指南新增电动机与冷热水饮水机",
-      "titleOriginal": "Malaysia’s Electric Motors, Hot and Cold Water Dispensers to Products to be Subject to MEPS",
-      "summary": "马来西亚能效法规新增产品类别，可能间接影响保温材料在节能设备中的应用需求。",
-      "category": "标准政策",
-      "materials": [],
-      "applications": [],
-      "country": "MY",
-      "region": "东南亚",
-      "source": "Enviliance ASIA",
-      "sourceUrl": "https://enviliance.com/regions/southeast-asia/my/report_17878",
-      "sourceTier": "T2",
-      "sourceType": "法规追踪",
-      "date": "2026-11-02",
-      "score": 53,
-      "substance": "high",
-      "featured": false,
-      "impact": "low",
-      "impactNote": "",
-      "dimensions": {
-        "relevance": 10,
-        "authority": 16,
-        "timeliness": 20,
-        "businessValue": 3,
-        "marketImpact": 4
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注马来西亚MEPS对保温材料间接需求"
     }
   ]
 }
