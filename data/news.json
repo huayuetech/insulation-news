@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-07T23:53:33.643541+00:00",
-  "dailyDate": "2026-12-07",
+  "lastUpdated": "2026-12-08T07:45:47.847753+00:00",
+  "dailyDate": "2026-12-08",
   "totalSources": 13,
   "items": [
     {
@@ -1113,41 +1113,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "建筑调试标准对保温材料需求影响"
-    },
-    {
-      "id": "20261107-9fcb59ee",
-      "title": "从“越南制造”到“越南信任”：源头检验成为新贸易优势",
-      "titleOriginal": "From ‘Made in Vietnam’ to ‘Trusted in Vietnam’: Why source-level inspection is becoming a new trade advantage",
-      "summary": "越南2025年进出口额超9300亿美元，强调源头检验成为供应链新优势，提示中国保温材料出口商需关注越南市场质量认证要求。",
-      "category": "工程应用",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "VN",
-      "region": "东南亚",
-      "source": "The Investor (Vietnam)",
-      "sourceUrl": "https://theinvestor.vn/from-made-in-vietnam-to-trusted-in-vietnam-why-source-level-inspection-is-becoming-a-new-trade-advantage-d20364.html",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-11-07",
-      "score": 60,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "越南贸易增长，可能增加保温材料进口需求",
-      "dimensions": {
-        "relevance": 20,
-        "authority": 16,
-        "timeliness": 20,
-        "businessValue": 8,
-        "marketImpact": 6
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "越南市场质量认证趋势分析"
     }
   ]
 }
