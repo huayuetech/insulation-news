@@ -1,8 +1,43 @@
 {
-  "lastUpdated": "2026-12-08T21:58:33.230147+00:00",
-  "dailyDate": "2026-12-08",
+  "lastUpdated": "2026-12-09T06:51:16.721978+00:00",
+  "dailyDate": "2026-12-09",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261209-1d24843a",
+      "title": "吉宝基础设施信托称新工厂协议规避燃料与电力风险",
+      "titleOriginal": "Keppel Infrastructure Trust says new plant deal insulated from fuel, power risks",
+      "summary": "新加坡吉宝基础设施信托新工厂协议规避燃料与电力风险，可能涉及工业保温需求，对中国保温材料出口商有潜在项目机会。",
+      "category": "工程应用",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "SG",
+      "region": "全球",
+      "source": "The Business Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPWWlqY0dfNklRd2VZWlYtczIzS3VXclROM20wOVRXc2VHdnVYU25PeFlYNHFRSW12dDU4bWRMc3pxdTdNZVp1Y2stVlJYMktYWVhFbFFIUlBzcEdqRnhLRjZYcjFxTkxxVUdIWnZGVzBIYUhJTUJnN0hwYTd1M0hhWEE0R1hHOTExVk1KR0d1MllJUWRhdEJ2U0JLTmpKVFJFZU9XQ2RQd3JsWjB3WW5JcTQ2Y1h4Z251REZ5NDRSUDQzUjQ?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-12-09",
+      "score": 54,
+      "substance": "medium",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "新工厂项目可能带来保温材料采购需求",
+      "dimensions": {
+        "relevance": 20,
+        "authority": 10,
+        "timeliness": 20,
+        "businessValue": 8,
+        "marketImpact": 6
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注新加坡工业项目保温材料采购机会"
+    },
     {
       "id": "20261202-6996c120",
       "title": "越南政府要求扫清乌门II火电项目障碍",
@@ -381,6 +416,40 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注被动式房屋保温材料标准"
+    },
+    {
+      "id": "20261125-d2701b35",
+      "title": "玻璃棉保温材料市场概览报告",
+      "titleOriginal": "Glass Wool Insulation Market Overview",
+      "summary": "市场报告概述玻璃棉保温材料市场，但缺乏具体数据，对中国出口商参考价值有限。",
+      "category": "市场价格",
+      "materials": [
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "GLOBAL",
+      "region": "全球",
+      "source": "Market Growth Reports",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOajBQZmVkMDRwTFZ3Qlhpd2dLbE5DQWEzN3FydzM5MUtJdUkwNG9jdTl5eHJNUGF4eVZfMlRkMFVlVWFNanJHT2VLXzRtQUhzc28wOGxCM2J6Y1RKdUltRlUxMVBFXzVMTDZhUnBfNUloQ0ZiUm5FUWhjUVRXY3lOMDE1YWhaZGFkSkpmdFFtQQ?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-11-25",
+      "score": 12,
+      "substance": "low",
+      "featured": false,
+      "impact": "low",
+      "impactNote": "",
+      "dimensions": {
+        "relevance": 10,
+        "authority": 10,
+        "timeliness": 6,
+        "businessValue": 2,
+        "marketImpact": 3
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "可忽略，缺乏实质数据"
     },
     {
       "id": "20261124-8e71efa0",
