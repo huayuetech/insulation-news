@@ -1,8 +1,42 @@
 {
-  "lastUpdated": "2026-12-10T00:58:17.730181+00:00",
+  "lastUpdated": "2026-12-10T10:31:01.500674+00:00",
   "dailyDate": "2026-12-10",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261209-4d1a9cfe",
+      "title": "Isover 扩建捷克 Častolovice 岩棉厂至年产12万吨",
+      "titleOriginal": "Isover to expand Častolovice stone wool plant to 0.12Mt/yr",
+      "summary": "圣戈班旗下Isover在捷克扩建岩棉产线，采用低碳熔炼技术，产能增至12万吨/年，显示欧洲岩棉需求增长。",
+      "category": "产品与材料",
+      "materials": [
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "CZ",
+      "region": "全球",
+      "source": "Global Insulation",
+      "sourceUrl": "https://www.globalinsulation.com/news/2261-isover-to-expand-castolovice-stone-wool-plant-to-0-12mt-yr",
+      "sourceTier": "T2",
+      "sourceType": "行业媒体",
+      "date": "2026-12-09",
+      "score": 75,
+      "substance": "high",
+      "featured": true,
+      "impact": "medium",
+      "impactNote": "欧洲岩棉产能扩张，或加剧出口竞争",
+      "dimensions": {
+        "relevance": 25,
+        "authority": 16,
+        "timeliness": 18,
+        "businessValue": 8,
+        "marketImpact": 8
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注欧洲岩棉产能扩张对华出口影响"
+    },
     {
       "id": "20261209-1d24843a",
       "title": "吉宝基础设施信托称新工厂协议规避燃料与电力风险",

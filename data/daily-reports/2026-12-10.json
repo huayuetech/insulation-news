@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T00:58:17.730181+00:00",
+  "generatedAt": "2026-12-10T10:31:01.500674+00:00",
   "sections": [
     {
       "title": "政策法规变动",
@@ -21,6 +21,20 @@
           "country": "US",
           "source": "Facilitiesnet",
           "impact": "high"
+        }
+      ]
+    },
+    {
+      "title": "产品与材料动态",
+      "icon": "product",
+      "items": [
+        {
+          "id": "20261209-4d1a9cfe",
+          "title": "Isover 扩建捷克 Častolovice 岩棉厂至年产12万吨",
+          "summary": "圣戈班旗下Isover在捷克扩建岩棉产线，采用低碳熔炼技术，产能增至12万吨/年，显示欧洲岩棉需求增长。",
+          "country": "CZ",
+          "source": "Global Insulation",
+          "impact": "medium"
         }
       ]
     },
