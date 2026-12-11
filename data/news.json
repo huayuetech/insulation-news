@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T03:38:25.855355+00:00",
+  "lastUpdated": "2026-12-11T11:37:07.891706+00:00",
   "dailyDate": "2026-12-11",
   "totalSources": 13,
   "items": [
@@ -139,6 +139,41 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注新加坡工业项目保温材料采购机会"
+    },
+    {
+      "id": "20261208-4ea0b257",
+      "title": "Azizi的Creek Views III项目完成93%，暖通与机电安装持续推进",
+      "titleOriginal": "Azizi’s Creek Views III 93% Complete, HVAC and MEP Installations Progress",
+      "summary": "迪拜大型住宅项目机电安装进度达93%，预示后续保温材料采购需求即将释放。",
+      "category": "工程应用",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "AE",
+      "region": "中东",
+      "source": "MEP Middle East",
+      "sourceUrl": "https://www.mepmiddleeast.com/news/azizis-creek-views-iii-93-complete",
+      "sourceTier": "T2",
+      "sourceType": "行业媒体",
+      "date": "2026-12-08",
+      "score": 70,
+      "substance": "high",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "项目收尾阶段，保温材料采购窗口期临近",
+      "dimensions": {
+        "relevance": 22,
+        "authority": 16,
+        "timeliness": 14,
+        "businessValue": 10,
+        "marketImpact": 8
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注迪拜大型住宅项目保温材料采购节点"
     },
     {
       "id": "20261202-6996c120",
