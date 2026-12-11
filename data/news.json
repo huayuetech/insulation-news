@@ -1,8 +1,76 @@
 {
-  "lastUpdated": "2026-12-10T10:31:01.500674+00:00",
-  "dailyDate": "2026-12-10",
+  "lastUpdated": "2026-12-11T03:38:25.855355+00:00",
+  "dailyDate": "2026-12-11",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261210-df193558",
+      "title": "巴斯夫在路德维希港投产新型粘土基保温材料工厂",
+      "titleOriginal": "BASF commissions new plant for clay-based insulation in Ludwigshafen",
+      "summary": "巴斯夫在德国投产粘土基保温材料新工厂，表明非传统保温材料技术路线获得化工巨头加码。",
+      "category": "产品与材料",
+      "materials": [
+        "粘土基保温材料"
+      ],
+      "applications": [],
+      "country": "DE",
+      "region": "欧洲",
+      "source": "ChemEngOnline",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWHJjT3FOT3UxTkxFUmJxUFhVanprUlNKU05MblhZOTM4NXBzUUdKTHk3eENGcGV2XzZmRTJTMEltVVA4WmZ0WVdZTnpvZEp4MUZNcmxZMXZCSGtHUG5BQ0R5U0NzUXJUOVFpYkZLRWxhTzZoZVpkVFcxUVlMRl8tNDJYZGhudUo1U2ZSUVhKU1RKSmlRbTFBc1lGaXRXUE1f?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-12-10",
+      "score": 64,
+      "substance": "high",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "替代性材料竞争加剧，但短期不影响主流玻璃棉/岩棉市场",
+      "dimensions": {
+        "relevance": 20,
+        "authority": 10,
+        "timeliness": 18,
+        "businessValue": 8,
+        "marketImpact": 8
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注巴斯夫粘土保温材料技术参数与市场定位"
+    },
+    {
+      "id": "20261210-62511411",
+      "title": "越南将稻壳融入绿色建筑：农业副产品加工倡议",
+      "titleOriginal": "Incorporating rice husks into green building: An initiative to process agricultural by-products.",
+      "summary": "越南探索稻壳用于绿色建筑，反映东南亚生物质保温材料趋势，可能挤压传统矿棉需求。",
+      "category": "产品与材料",
+      "materials": [
+        "稻壳基保温材料"
+      ],
+      "applications": [],
+      "country": "VN",
+      "region": "东南亚",
+      "source": "Vietnam.vn",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQ0NsTXZvSGJhSl81MDhfRlFxdEJDeGxRandHYmxhWGxCVEM1R1VUWmE5c2hMVWEyY21nd3RHM3hUUElsZGVYTlhUWlpaT1dUVmlBM3VSTUVFUEVKLWVjU2xLc1BmQnRYazFtVzJfWFFBUE9mcG1qY0xiZnRySkVvYkhfaXFsNzhfRDEyYjc1RFlIVzVkX1owMTB3?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-12-10",
+      "score": 44,
+      "substance": "medium",
+      "featured": false,
+      "impact": "low",
+      "impactNote": "稻壳保温尚处初期，对出口影响有限",
+      "dimensions": {
+        "relevance": 15,
+        "authority": 10,
+        "timeliness": 18,
+        "businessValue": 4,
+        "marketImpact": 5
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "跟踪越南绿色建材政策及稻壳保温商业化进展"
+    },
     {
       "id": "20261209-4d1a9cfe",
       "title": "Isover 扩建捷克 Častolovice 岩棉厂至年产12万吨",
@@ -1146,76 +1214,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注北美变压器保温材料供应链机会"
-    },
-    {
-      "id": "20261110-7192f07a",
-      "title": "Ardara启动AlWadi开发项目第一阶段",
-      "titleOriginal": "Ardara kicks off first phase of AlWadi development",
-      "summary": "中东新住宅项目启动，可能带动保温材料采购需求，值得关注后续建材招标。",
-      "category": "工程应用",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "SA",
-      "region": "中东",
-      "source": "Middle East Construction News",
-      "sourceUrl": "https://meconstructionnews.com/69717/ardara-kicks-off-first-phase-of-alwadi-development",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-11-10",
-      "score": 58,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "项目初期，需跟踪后续建材采购计划。",
-      "dimensions": {
-        "relevance": 20,
-        "authority": 16,
-        "timeliness": 18,
-        "businessValue": 8,
-        "marketImpact": 6
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注AlWadi项目保温材料招标机会"
-    },
-    {
-      "id": "20261110-721265ce",
-      "title": "专家呼吁将定期重新调试作为建筑节能标准实践",
-      "titleOriginal": "“Periodic Recommissioning Should Become Standard Practice”",
-      "summary": "建筑系统性能依赖持续调试，推动既有建筑保温改造需求，利好中国保温材料出口。",
-      "category": "技术观点",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "GLOBAL",
-      "region": "全球",
-      "source": "MEP Middle East",
-      "sourceUrl": "https://www.mepmiddleeast.com/opinion/periodic-recommissioning-opinion",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-11-10",
-      "score": 48,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "推动既有建筑保温改造市场",
-      "dimensions": {
-        "relevance": 18,
-        "authority": 16,
-        "timeliness": 10,
-        "businessValue": 6,
-        "marketImpact": 6
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "建筑调试标准对保温材料需求影响"
     }
   ]
 }
