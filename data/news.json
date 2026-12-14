@@ -1,8 +1,43 @@
 {
-  "lastUpdated": "2026-12-14T02:01:23.470930+00:00",
+  "lastUpdated": "2026-12-14T10:01:41.537092+00:00",
   "dailyDate": "2026-12-14",
   "totalSources": 13,
   "items": [
+    {
+      "id": "20261214-26fd3189",
+      "title": "投资者敦促欧文斯科宁考虑剥离保温材料业务",
+      "titleOriginal": "Investor urges Owens Corning to ‘consider options,’ including divesting insulation business",
+      "summary": "美国投资者Ancora建议欧文斯科宁审查战略选项，包括出售保温业务，可能影响全球供应链格局。",
+      "category": "企业展会",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "US",
+      "region": "北美",
+      "source": "Global Insulation",
+      "sourceUrl": "https://www.globalinsulation.com/news/2262-investor-urges-owens-corning-to-consider-options-including-divesting-insulation-business",
+      "sourceTier": "T2",
+      "sourceType": "行业媒体",
+      "date": "2026-12-14",
+      "score": 81,
+      "substance": "high",
+      "featured": true,
+      "impact": "medium",
+      "impactNote": "或引发行业重组，影响出口竞争格局",
+      "dimensions": {
+        "relevance": 25,
+        "authority": 16,
+        "timeliness": 20,
+        "businessValue": 10,
+        "marketImpact": 10
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "关注欧文斯科宁剥离保温业务对华出口影响"
+    },
     {
       "id": "20261210-df193558",
       "title": "巴斯夫在路德维希港投产新型粘土基保温材料工厂",

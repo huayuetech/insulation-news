@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "generatedAt": "2026-12-14T02:01:23.470930+00:00",
+  "generatedAt": "2026-12-14T10:01:41.537092+00:00",
   "sections": [
     {
       "title": "政策法规变动",
@@ -94,6 +94,14 @@
       "title": "企业与展会动态",
       "icon": "company",
       "items": [
+        {
+          "id": "20261214-26fd3189",
+          "title": "投资者敦促欧文斯科宁考虑剥离保温材料业务",
+          "summary": "美国投资者Ancora建议欧文斯科宁审查战略选项，包括出售保温业务，可能影响全球供应链格局。",
+          "country": "US",
+          "source": "Global Insulation",
+          "impact": "medium"
+        },
         {
           "id": "20261116-019d3c3f",
           "title": "HVACR World展会11月23-26日展示气候响应建筑方案",
