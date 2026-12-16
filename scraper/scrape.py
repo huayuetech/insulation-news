@@ -8,6 +8,7 @@ Insulation News 抓取管线（零第三方依赖，Python 3.9+ 标准库实现�
 
 环境变量（或 scraper/.env）：AIHUBMIX_API_KEY / AIHUBMIX_BASE_URL / AI_MODEL
 """
+import html
 import json
 import os
 import re
@@ -61,24 +62,70 @@ def strip_html(s):
     s = re.sub(r"&[a-zA-Z#0-9]+;", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
-def parse_rss(xml_bytes, source_name, tier, source_type):
-    items = []
+# 部分源不按 RFC822 写日期，逐一尝试；无时区信息时按 tz_hours 解释
+DATE_FORMATS = ("%d/%m/%Y %H:%M:%S", "%d %b %Y", "%d %B %Y", "%B %d, %Y", "%d/%m/%Y")
+
+def parse_date(s, tz_hours=0):
+    """解析失败返回 None（不拿抓取时间冒充发布日期）"""
+    s = (s or "").strip()
+    dt = None
+    try:
+        dt = parsedate_to_datetime(s)
+    except Exception:
+        try:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            for fmt in DATE_FORMATS:
+                try:
+                    dt = datetime.strptime(s, fmt)
+                    break
+                except ValueError:
+                    pass
+    if dt is not None and dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
+    return dt
+
+def parse_html_list(html_bytes, src):
+    """解析无 RSS 的新闻列表页：item_re 需含命名组 link/title/date，可选 desc"""
+    items, seen = [], set()
+    page = html_bytes.decode("utf-8", "ignore")
+    clean = lambda x: strip_html(html.unescape(html.unescape(x or "")))
+    for m in re.finditer(src["item_re"], page):
+        g = m.groupdict()
+        link = urllib.parse.urljoin(src["url"], html.unescape(g["link"]))
+        title, dt = clean(g["title"]), parse_date(g["date"])
+        if not title or dt is None or link in seen:
+            continue
+        seen.add(link)
+        items.append({
+            "titleOriginal": title,
+            "summaryOriginal": clean(g.get("desc"))[:600],
+            "sourceUrl": link,
+            "source": src["name"],
+            "sourceTier": src["tier"],
+            "sourceType": src["sourceType"],
+            "date": dt.astimezone(timezone.utc).strftime("%Y-%m-%d"),
+            "_dt": dt,
+        })
+    return items
+
+def parse_rss(xml_bytes, source_name, tier, source_type, tz_hours=0):
+    items, undated = [], 0
     try:
         root = ET.fromstring(xml_bytes)
     except ET.ParseError:
+        print(f"[抓取异常] {source_name}: 返回内容不是有效 RSS")
         return items
     for item in root.iter("item"):
         title = text_of(item, "title")
         link = text_of(item, "link")
         desc = strip_html(text_of(item, "description"))[:600]
         pub = text_of(item, "pubDate")
-        try:
-            dt = parsedate_to_datetime(pub)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-        except Exception:
-            dt = NOW
         if not title or not link:
+            continue
+        dt = parse_date(pub, tz_hours)
+        if dt is None:
+            undated += 1
             continue
         items.append({
             "titleOriginal": title,
@@ -90,6 +137,8 @@ def parse_rss(xml_bytes, source_name, tier, source_type):
             "date": dt.astimezone(timezone.utc).strftime("%Y-%m-%d"),
             "_dt": dt,
         })
+    if undated:
+        print(f"[抓取异常] {source_name}: {undated} 条日期无法识别，已跳过")
     return items
 
 def fetch_all():
@@ -97,15 +146,28 @@ def fetch_all():
     for src in config.RSS_SOURCES:
         try:
             data = http_get(src["url"])
-            got = parse_rss(data, src["name"], src["tier"], src["sourceType"])
+            got = parse_rss(data, src["name"], src["tier"], src["sourceType"],
+                            src.get("tz", 0))
             for g in got:
                 g["_trusted"] = src["trusted"]
             print(f"[抓取] {src['name']}: {len(got)} 条")
             raw += got
         except Exception as e:
             print(f"[抓取失败] {src['name']}: {e}")
-    for q in config.GOOGLE_NEWS_QUERIES:
-        url = config.GOOGLE_NEWS_URL.format(q=urllib.parse.quote(q))
+    for src in config.HTML_SOURCES:
+        try:
+            got = parse_html_list(http_get(src["url"]), src)
+            for g in got:
+                g["_trusted"] = src["trusted"]
+            # 页面改版时正则会失配，0 条即视为异常
+            print(f"[{'抓取' if got else '抓取异常'}] {src['name']}（网页）: {len(got)} 条")
+            raw += got
+        except Exception as e:
+            print(f"[抓取失败] {src['name']}: {e}")
+    for lang, q in config.GOOGLE_NEWS_QUERIES:
+        url = config.GOOGLE_NEWS_URL.format(
+            q=urllib.parse.quote(f"{q} when:{config.GOOGLE_NEWS_WINDOW}"),
+            loc=config.GOOGLE_NEWS_LOCALES[lang])
         try:
             data = http_get(url)
             got = parse_rss(data, "Google News", "T3", "市场观察")
@@ -133,12 +195,17 @@ def is_blocked(item):
         return True
     return False
 
+# 5 字母以内的英文词按整词匹配，避免 bec→because、EPS→steps 这类误中
+_KEYWORD_RE = re.compile("|".join(
+    rf"\b{re.escape(k.lower())}\b" if k.isascii() and len(k) <= 5 else re.escape(k.lower())
+    for k in config.RELEVANCE_KEYWORDS))
+
 def keyword_relevant(item):
-    text = (item["titleOriginal"] + " " + item["summaryOriginal"]).lower()
-    return any(k.lower() in text for k in config.RELEVANCE_KEYWORDS)
+    return bool(_KEYWORD_RE.search((item["titleOriginal"] + " " + item["summaryOriginal"]).lower()))
 
 def norm_title(t):
-    return re.sub(r"[^a-z0-9一-鿿]+", "", t.lower())
+    # 保留所有语言的文字，否则泰语/阿拉伯语标题会被清空而互相误判重复
+    return re.sub(r"[\W_]+", "", t.lower())
 
 def jaccard(a, b):
     sa, sb = set(a.lower().split()), set(b.lower().split())
@@ -398,7 +465,7 @@ def main():
     news = {
         "lastUpdated": NOW.astimezone().isoformat(),
         "dailyDate": NOW.strftime("%Y-%m-%d"),
-        "totalSources": len(config.RSS_SOURCES) + len(config.GOOGLE_NEWS_QUERIES) + len(enabled_watch_sources),
+        "totalSources": len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES) + len(enabled_watch_sources),
         "items": merged,
     }
     with open(news_path, "w", encoding="utf-8") as f:

@@ -19,13 +19,6 @@ RSS_SOURCES = [
     },
     # 第2批（2026-06-13 接入，泛源→关键词预筛过滤非保温内容）
     {
-        "name": "EU BUILD UP",
-        "url": "https://build-up.ec.europa.eu/en/rss.xml",
-        "tier": "T1",          # 欧盟委员会运营的建筑节能政策门户
-        "sourceType": "官方源",
-        "trusted": False,
-    },
-    {
         "name": "CBNME",
         "url": "https://www.cbnme.com/feed/",
         "tier": "T2",
@@ -42,6 +35,7 @@ RSS_SOURCES = [
     {
         "name": "The Investor (Vietnam)",
         "url": "https://theinvestor.vn/feed.rss",
+        "tz": 7,               # 日期为 16/12/2026 09:28:47 格式，越南时间
         "tier": "T2",
         "sourceType": "行业媒体",
         "trusted": False,
@@ -55,18 +49,125 @@ RSS_SOURCES = [
         "trusted": False,      # 泛 EHS 内容，需关键词预筛过滤非保温/非建筑
     },
     {
-        "name": "Thailand DEDE BEC",
-        "url": "https://bec.dede.go.th/feed/",
-        "tier": "T1",          # 泰国官方 Building Energy Code 站点 RSS
-        "sourceType": "官方源",
-        "trusted": True,       # 专站内容集中在建筑节能规范/BEC 推进，跳过英文关键词预筛
-    },
-    {
         "name": "SEDA Malaysia",
         "url": "https://www.seda.gov.my/feed/",
         "tier": "T1",
         "sourceType": "官方源",
         "trusted": False,      # SEDA RSS 很泛（招标/招聘/可再生能源），仍需关键词预筛
+    },
+    # 第4批（2026-12-16 接入，RSS 均已实测可用）
+    {
+        "name": "EU Commission Trade",
+        "url": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+        "tier": "T1",
+        "sourceType": "官方源",
+        "trusted": False,     # 欧盟反倾销/反补贴/保障措施、自贸协定
+    },
+    {
+        "name": "EU Commission Taxation & Customs",
+        "url": "https://taxation-customs.ec.europa.eu/node/2/rss_en",
+        "tier": "T1",
+        "sourceType": "官方源",
+        "trusted": False,     # CBAM 碳边境税官方动态
+    },
+    {
+        "name": "EU Commission Single Market",
+        "url": "https://single-market-economy.ec.europa.eu/node/2/rss_en",
+        "tier": "T1",
+        "sourceType": "官方源",
+        "trusted": False,     # 建筑产品法规 CPR、数字产品护照
+    },
+    {
+        "name": "EU Commission Energy",
+        "url": "https://energy.ec.europa.eu/node/2/rss_en",
+        "tier": "T1",
+        "sourceType": "官方源",
+        "trusted": False,     # 建筑能效指令 EPBD
+    },
+    {
+        "name": "Singapore Green Building Council",
+        "url": "https://www.sgbc.sg/feed/",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": False,     # Green Mark 绿建认证
+    },
+    {
+        "name": "Insulation Institute (NAIMA)",
+        "url": "https://insulationinstitute.org/feed/",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": True,      # 北美玻璃棉/岩棉制造商协会
+    },
+    {
+        "name": "BuVEG Germany",
+        "url": "https://buveg.de/feed/",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": True,      # 德国建筑围护结构节能协会，德语
+    },
+    {
+        "name": "Construction Week Online",
+        "url": "https://www.constructionweekonline.com/feed",
+        "tier": "T2",
+        "sourceType": "行业媒体",
+        "trusted": False,     # 中东泛建筑媒体
+    },
+    {
+        "name": "PBC Today",
+        "url": "https://www.pbctoday.co.uk/news/feed/",
+        "tier": "T2",
+        "sourceType": "行业媒体",
+        "trusted": False,     # 英国建筑法规/改造/防火
+    },
+    {
+        "name": "Fletcher Insulation",
+        "url": "https://insulation.com.au/feed/",
+        "tier": "T2",
+        "sourceType": "企业官方",
+        "trusted": True,      # 澳洲玻璃棉厂，ROCKWOOL 合作方
+    },
+]
+
+# 无 RSS 但有规整新闻列表的网站：用正则提取条目，命名组 link/title/date 必填，desc 可选
+_BUILD_UP_RE = (r'<h5 class="title">\s*<a href="(?P<link>[^"]+)">(?P<title>[\s\S]*?)</a>'
+                r'(?:(?:(?!<h5 class="title">)[\s\S])*?field-abstract-rich">(?P<desc>[\s\S]*?)</div>)?'
+                r'(?:(?!<h5 class="title">)[\s\S])*?<time datetime="(?P<date>[^"]+)"')
+HTML_SOURCES = [
+    {
+        "name": "EU BUILD UP",
+        "url": "https://build-up.ec.europa.eu/en/news-and-events/news",
+        "tier": "T1",          # 欧盟委员会建筑节能门户；其 RSS 已停在 2025-09，改为解析列表页
+        "sourceType": "官方源",
+        "trusted": False,
+        "item_re": _BUILD_UP_RE,
+    },
+    {
+        "name": "EU BUILD UP",
+        "url": "https://build-up.ec.europa.eu/en/resources-and-tools/articles",
+        "tier": "T1",
+        "sourceType": "官方源",
+        "trusted": False,
+        "item_re": _BUILD_UP_RE,
+    },
+    {
+        "name": "ROCKWOOL Group",
+        "url": "https://www.rockwool.com/group/about-us/news/",
+        "tier": "T2",
+        "sourceType": "企业官方",
+        "trusted": True,       # 并购、建厂、财报的一手来源
+        "item_re": (r'&quot;url&quot;:&quot;(?P<link>/group/about-us/news/20[^&]+)&quot;'
+                    r'(?:(?!&quot;BaseCard&quot;)[\s\S])*?&quot;title&quot;:&quot;(?P<title>.*?)&quot;,&quot;hasTitle'
+                    r'(?:(?!&quot;BaseCard&quot;)[\s\S])*?&quot;description&quot;:&quot;(?P<desc>.*?)&quot;,&quot;hasDescription'
+                    r'(?:(?!&quot;BaseCard&quot;)[\s\S])*?&quot;labels&quot;:\[[^\]]*?&quot;(?P<date>\d{1,2} \w{3} \d{4})&quot;'),
+    },
+    {
+        "name": "GORD Qatar",
+        "url": "https://www.gord.qa/news/",
+        "tier": "T1.5",        # 卡塔尔 GSAS 绿建体系管理机构
+        "sourceType": "官方源",
+        "trusted": False,
+        "item_re": (r'itemprop="datePublished">(?:<[^>]+>[^<]*</[^>]+>)*(?P<date>\w+ \d{1,2}, \d{4})</li>'
+                    r'(?:(?!datePublished)[\s\S])*?entry-title">\s*<a href="(?P<link>[^"]+)"[^>]*>(?P<title>[\s\S]*?)</a>'),
     },
 ]
 
@@ -129,7 +230,7 @@ WATCH_SOURCES = [
         "url": "https://bec.dede.go.th/",
         "country": "TH",
         "tier": "T1",
-        "enabled": False,  # 已改用 https://bec.dede.go.th/feed/ 进入内容抓取管线
+        "enabled": False,  # /feed/ 实际返回 HTML(2026-12 核查,从未入库)，站内多为地方培训，由泰语关键词组覆盖
         "note": "泰国能源部 BEC，2023 生效、2025 起强制，含围护结构 OTTV/RTTV 保温要求",
     },
     {
@@ -158,14 +259,37 @@ WATCH_SOURCES = [
     },
 ]
 
-# Google News RSS 关键词组（兜底网）
+# Google News RSS 关键词组（兜底网）：(语言, 关键词)
+# 默认排序会混入大量旧文（实测 100 条里近 30 天不足 10 条），必须用 when: 限定时间窗。
+GOOGLE_NEWS_WINDOW = "7d"
 GOOGLE_NEWS_QUERIES = [
-    "glass wool OR rock wool OR mineral wool insulation",
-    "building insulation regulation OR standard OR code",
-    '"thermal insulation" Saudi OR UAE OR Vietnam OR Indonesia',
-    "insulation plant OR factory investment OR capacity",
+    ("en", "glass wool OR rock wool OR mineral wool insulation"),
+    ("en", "building insulation regulation OR standard OR code"),
+    ("en", '"thermal insulation" Saudi OR UAE OR Vietnam OR Indonesia'),
+    ("en", "insulation plant OR factory investment OR capacity"),
+    # 竞品
+    ("en", '("Knauf Insulation" OR Rockwool OR Isover OR Kingspan OR Armacell OR "Owens Corning") (plant OR factory OR acquisition OR results OR launch)'),
+    # 贸易壁垒
+    ("en", '(insulation OR "building materials") ("anti-dumping" OR countervailing) duty'),
+    # 重点市场
+    # 沙特：英文报道极少，此组为守候词，有法规动态时才会命中
+    ("en", '"Saudi Building Code" OR (SASO Saudi (conformity OR standards OR "technical regulation"))'),
+    ("en", '("green building" OR "building code" OR "energy efficiency" OR insulation) (Saudi OR UAE OR Qatar OR Kuwait OR Oman) buildings'),
+    ("en", '("building energy code" OR "green building" OR "energy efficiency") (Malaysia OR Thailand OR Indonesia) buildings'),
+    ("en", '(insulation OR rockwool OR "glass wool") India (ECBC OR BIS OR plant OR building)'),
+    # 防火与工业保温
+    ("en", '(cladding OR insulation) (combustible OR "non-combustible" OR "fire safety") building regulation'),
+    ("en", '"pipe insulation" OR "industrial insulation" OR "cryogenic insulation"'),
+    # 当地语言（英文媒体覆盖不到的本地厂商与工程）；越南语、阿拉伯语组实测 30 天无有效产出，未接入
+    ("th", '"ฉนวนกันความร้อน"'),
+    ("id", "insulasi (bangunan OR pabrik OR atap OR SNI)"),
 ]
-GOOGLE_NEWS_URL = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+GOOGLE_NEWS_LOCALES = {
+    "en": "hl=en-US&gl=US&ceid=US:en",
+    "th": "hl=th&gl=TH&ceid=TH:th",
+    "id": "hl=id&gl=ID&ceid=ID:id",
+}
+GOOGLE_NEWS_URL = "https://news.google.com/rss/search?q={q}&{loc}"
 
 # 泛信源关键词预筛（recall 优先，宁松勿紧；命中任一即送 AI 处理）
 RELEVANCE_KEYWORDS = [
@@ -175,6 +299,12 @@ RELEVANCE_KEYWORDS = [
     "PIR", "polyiso", "polyurethane", "EPS", "XPS", "foam board",
     "building energy code", "bec", "ms 1525", "green building", "greenship",
     "building envelope", "u-value", "ottv", "rttv", "qcvn 09",
+    # 贸易壁垒与准入
+    "anti-dumping", "countervailing", "cbam", "carbon border", "saber", "saso",
+    "esma", "conformity", "construction product", "safeguard investigation",
+    "building code", "building regulation", "green mark", "gsas", "retrofit",
+    # 当地语言：泰国/印尼语的"保温/隔热"
+    "ฉนวน", "insulasi",
 ]
 
 # 屏蔽：付费市场研究报告软文（"市场规模/预测/趋势"模板化内容，信息价值低）
@@ -186,6 +316,8 @@ BLOCKED_SOURCES = [
     "future market insights", "precedence research",
     "cognitive market research", "polaris market research", "imarc",
     "data bridge", "verified market", "persistence market", "fact.mr",
+    "ein presswire", "ein news", "market research future", "maximize market research",
+    "sns insider", "tracxn",
 ]
 # 按标题模板屏蔽（命中即丢弃，针对"World X - Market Analysis, Forecast, Size, Trends"类）
 BLOCKED_TITLE_PATTERNS = [
@@ -193,7 +325,8 @@ BLOCKED_TITLE_PATTERNS = [
     "market size, share, growth",
     "market size, share & trends",
     "market to grow", "market worth", "market forecast to 20",
-    "cagr", "billion by 20",
+    "cagr", "billion by 20", "market size", "size, share", "market to reach", "market to hit",
+    "market advances toward", "fact.mr", "stock forecast", "net worth",
 ]
 
 # 单次运行处理条数上限（控制 AI 成本与运行时间）
