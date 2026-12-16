@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-15T16:05:17.898273+00:00",
-  "dailyDate": "2026-12-15",
+  "lastUpdated": "2026-12-16T04:47:20.126458+00:00",
+  "dailyDate": "2026-12-16",
   "totalSources": 13,
   "items": [
     {
@@ -1179,41 +1179,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "中东暖通展保温材料参展策略"
-    },
-    {
-      "id": "20261115-0efd5cbe",
-      "title": "州建筑规范委员会暂时放宽斯波坎山火灾民重建的节能标准",
-      "titleOriginal": "State building code council temporarily eases energy code standards for rebuilding Spokane wildfire victims - The Spokesman-Review",
-      "summary": "美国华盛顿州为灾后重建临时放宽节能标准，可能减少对高性能保温材料的短期需求。",
-      "category": "标准政策",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "US",
-      "region": "北美",
-      "source": "Google News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYm44Vi1UbUROc3ZfV295cHpydGJ0cW4weDBYZGdiY3hPa194dWJ0OEE3U1pBNEIzZkhCeEcyU0lKeUJzM0hNRVNOMGg2WW9kdkFyUmdMUDYyc3U0Ukg3ajRnU2s4RTctcFJzY01wbk16bS1JbWJHMGJrX05HVVZUbGpPR3VMQlVKMVFRWl9xT2F0UENZckZWWU5QRm1GQQ?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-15",
-      "score": 50,
-      "substance": "high",
-      "featured": false,
-      "impact": "low",
-      "impactNote": "",
-      "dimensions": {
-        "relevance": 18,
-        "authority": 10,
-        "timeliness": 14,
-        "businessValue": 4,
-        "marketImpact": 4
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注美国地方节能政策临时调整"
     }
   ]
 }
