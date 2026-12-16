@@ -236,6 +236,24 @@ HTML_SOURCES = [
     },
 ]
 
+# —— 澳洲 ATRC 案件雷达（2026-12-16 新增，直接抓官网）——
+# ATRC 官网 www.atrc.gov.au（301 → www.industry.gov.au）对程序访问一律 403，官方 RSS 同样拿不到，
+# 之前只能靠 Google News 的 site: 检索兜底（723 号案官网 18 份 EPR 文件只被收录 2 份）。
+# 改为直接抓：scraper/atrc.py 用 fetcher.py 的多通道取页（直连 → jina 读者 → Wayback），
+# 拿到案件清单与每个案件页的完整 EPR 文件表，按与上次的差异只推送新增文件。
+ATRC_TIER = "T1"
+# 案件商品命中这些关键词才值得跟踪（其余案件只记状态、不抓页面，省请求）
+ATRC_RELEVANT_KEYWORDS = [
+    "wool", "insulat", "fiberglass", "fibreglass", "glass fibre", "glass fibre",
+    "batts", "mineral wool", "rock wool", "polyiso", "polystyrene", "pir", "xps", "eps",
+]
+# 单次运行最多抓几个案件页（jina 免费额度约 20 次/分钟，宁可少抓也别被限流）
+ATRC_MAX_CASE_FETCH = 6
+# 首次建档时单个案件只推最近几份 EPR 文件，避免历史文件一次性涌进日报
+ATRC_FIRST_RUN_DOC_LIMIT = 5
+# 案件页之间的礼貌间隔（秒）。官网连打几轮会掐断连接，静置几十秒才恢复
+ATRC_FETCH_INTERVAL = 4
+
 # 网页变化哨兵（T1 政府/标准源，无 RSS、页面结构乱，只监测"是否更新"不解析内容）
 # 变化后生成一条提醒资讯，由人工点进原文判断。content_selector 留空则用全文本去噪后比对。
 WATCH_SOURCES = [
@@ -346,8 +364,9 @@ GOOGLE_NEWS_QUERIES = [
     ("en", '(insulation OR rockwool OR "glass wool") India (ECBC OR BIS OR plant OR building)'),
     # 澳大利亚：NCC（国家建筑规范）修订与能效要求
     ("en-AU", '("National Construction Code" OR "NCC 2025" OR NatHERS OR CodeMark) (insulation OR "energy efficiency")'),
-    # 澳洲贸易救济委员会（ATRC）：官网拒绝程序访问(403)，改查 Google News 对该站的收录。
-    # 能发现新立案，但收录不全（723 号案官网 18 份文件只收录 2 份），不能替代人工看案件页。
+    # 澳洲贸易救济委员会（ATRC）：官网对程序访问一律 403、官方 RSS 同样拿不到，
+    # 已改为直抓官网案件页（见下方 ATRC 案件雷达与 scraper/atrc.py），
+    # 这里保留 site: 检索作为第二层网，捕捉被收录的公告与新案件页。
     ("en-AU", 'site:industry.gov.au ("glass wool" OR glasswool OR rockwool OR "mineral wool" OR "insulation batts")', {
         "window": "30d", "trusted": True,
         "source": "Australian Trade Remedies Commission", "tier": "T1", "sourceType": "官方源",

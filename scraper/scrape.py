@@ -22,6 +22,7 @@ from email.utils import parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import fetcher
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -48,11 +49,14 @@ HEALTH = {"sources": 0, "failed": [], "aiBatches": 0, "aiFailed": 0}
 
 # ---------- RSS 抓取 ----------
 def http_get(url, timeout=30):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) InsulationNewsBot/1.0"
+    """取网页/RSS。
+
+    原来这里用 "…InsulationNewsBot/1.0" 作 UA，带 Bot 字样会被不少政府站与
+    WAF 直接 403；现统一走 fetcher 的浏览器头通道（并支持 gzip 解码）。
+    """
+    return fetcher.fetch_direct(url, timeout=timeout, extra_headers={
+        "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
     })
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
 
 def text_of(el, *tags):
     for tag in tags:
@@ -205,7 +209,7 @@ def apply_query_options(item, opt):
 
 def fetch_all():
     raw = []
-    HEALTH["sources"] = len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES)
+    HEALTH["sources"] = len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES) + 1
     for src in config.RSS_SOURCES:
         try:
             data = http_get(src["url"])
@@ -254,6 +258,16 @@ def fetch_all():
         except Exception as e:
             print(f"[抓取失败] Google News: {e}")
             HEALTH["failed"].append(f"Google News: {q[:40]}")
+    # ATRC 案件雷达：官网对程序访问一律 403，走 fetcher 多通道（直连→jina→Wayback）
+    try:
+        import atrc
+        got, stats = atrc.fetch_items()
+        raw += got
+        if stats.get("error") and not got:
+            HEALTH["failed"].append("ATRC: " + str(stats["error"])[:60])
+    except Exception as e:
+        print(f"[ATRC 抓取失败] {e}")
+        HEALTH["failed"].append("ATRC")
     return raw
 
 # ---------- 预筛与去重 ----------

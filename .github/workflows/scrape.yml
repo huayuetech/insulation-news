@@ -25,6 +25,9 @@ jobs:
           AIHUBMIX_API_KEY: ${{ secrets.AIHUBMIX_API_KEY }}
           AIHUBMIX_BASE_URL: https://api.aihubmix.com/v1
           AI_MODEL: deepseek-v4-flash
+          # jina 读者服务：ATRC 等政府站对 GitHub 出口 IP 常直接掐断连接，
+          # 走 jina 用服务端 IP 取回原页。未配置该 secret 时按匿名额度使用
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python scraper/scrape.py
 
       - name: Commit and push data
