@@ -511,3 +511,42 @@ a.nav-item{text-decoration:none}
 .issue-link a{color:var(--accent)}
 .issue-gap{font-size:.72rem;color:var(--text-3);overflow-wrap:anywhere}
 .issue-date{flex-shrink:0;white-space:nowrap;margin-left:8px}
+
+/* ===== 案件关键节点倒计时 =====
+ * 数据源 data/case-alerts.json（抓取管线按案件页 Key Dates 重算倒计时）
+ * 配色沿用页面既有变量，未新增色值 */
+.case-alert-board{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.case-alert-card{
+  background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:12px;
+}
+.case-alert-card.urgent{border-left-color:var(--red)}
+.ca-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ca-badge{
+  font-size:.65rem;font-weight:700;color:#fff;background:var(--accent);
+  padding:2px 8px;border-radius:8px;letter-spacing:.02em;
+}
+.case-alert-card.urgent .ca-badge{background:var(--red)}
+.ca-title{font-size:.95rem;font-weight:700;color:var(--text);flex:1;min-width:220px}
+.ca-title:hover{color:var(--accent)}
+.ca-next{font-size:.78rem;font-weight:700;color:var(--accent)}
+.case-alert-card.urgent .ca-next{color:var(--red)}
+.ca-timeline{
+  list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0 0 10px;
+  border-top:1px solid var(--border);padding-top:12px;
+}
+.ca-timeline li{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--text-2)}
+.ca-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0}
+.ca-timeline li.done .ca-dot{background:var(--text-3)}
+.ca-timeline li.done{color:var(--text-3)}
+.ca-timeline li.upcoming .ca-dot{background:var(--accent)}
+.ca-timeline li.today .ca-dot{background:var(--red);box-shadow:0 0 0 3px var(--red-bg)}
+.ca-timeline li.today .ca-label,.ca-timeline li.today .ca-left{color:var(--red);font-weight:700}
+.ca-label{font-weight:600;color:var(--text)}
+.ca-date{color:var(--text-3);font-variant-numeric:tabular-nums}
+.ca-left{font-weight:600}
+.ca-foot{font-size:.74rem;color:var(--text-2);margin-top:6px;line-height:1.55;overflow-wrap:anywhere}
+.ca-foot span{color:var(--text-3);margin-right:6px}
+.case-alert-item{border-left-color:var(--accent)}
+.case-alert-item.urgent{border-left-color:var(--red);background:var(--red-bg)}
+.case-alert-item.urgent .alert-item-action{color:var(--red)}

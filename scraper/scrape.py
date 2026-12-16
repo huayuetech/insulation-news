@@ -566,15 +566,28 @@ def write_daily_index(reports_dir):
         json.dump({"issues": recent}, f, ensure_ascii=False, indent=2)
     return recent
 
-def regenerate_bundle(news, issues):
+
+def load_case_alerts():
+    """读取案件节点提醒（ATRC 关键节点倒计时），供网页与离线包使用。"""
+    path = os.path.join(DATA_DIR, "case-alerts.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+def regenerate_bundle(news, issues, alerts=None):
     with open(os.path.join(DATA_DIR, "countries.json"), encoding="utf-8") as f:
         countries = f.read().strip()
     with open(os.path.join(DATA_DIR, "bundle.js"), "w", encoding="utf-8") as f:
-        f.write("// 自动生成：news.json + countries.json + 日报 的离线打包\n")
+        f.write("// 自动生成：news.json + countries.json + 日报 + 案件提醒 的离线打包\n")
         f.write("window.__INSULATION_DATA__ = {\n")
         f.write("news: " + json.dumps(news, ensure_ascii=False) + ",\n")
         f.write("countries: " + countries + ",\n")
-        f.write("daily: " + json.dumps({"issues": issues}, ensure_ascii=False) + "\n};\n")
+        f.write("daily: " + json.dumps({"issues": issues}, ensure_ascii=False) + ",\n")
+        f.write("alerts: " + json.dumps(alerts or {}, ensure_ascii=False) + "\n};\n")
 
 def main():
     if not API_KEY:
@@ -592,6 +605,13 @@ def main():
     print("=== 第1步 抓取 ===")
     raw = fetch_all()
     print(f"原始合计: {len(raw)} 条")
+
+    # 案件关键节点倒计时提醒：与日报出刊无关，抓完即写（倒计时每天要重算）
+    try:
+        import atrc
+        atrc.write_alerts()
+    except Exception as e:
+        print(f"[ATRC 提醒生成失败] {e}")
 
     print("=== 第2步 预筛+去重 ===")
     fresh = prefilter(raw, existing_urls, existing_titles)
@@ -635,7 +655,7 @@ def main():
 
     print("=== 第5步 日报+打包 ===")
     daily = generate_daily(merged, HEALTH, NOW, REPORTS_DIR)
-    regenerate_bundle(news, write_daily_index(REPORTS_DIR))
+    regenerate_bundle(news, write_daily_index(REPORTS_DIR), load_case_alerts())
 
     featured = sum(1 for i in merged if i["featured"])
     print(f"完成：新增 {len(new_items)} 条 | 库内共 {len(merged)} 条 | 精选 {featured} 条")

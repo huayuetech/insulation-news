@@ -14,6 +14,7 @@ source / sourceTier / sourceType / date / _dt，可直接进 AI 批处理。
 """
 import html as html_mod
 import json
+import math
 import os
 import re
 import sys
@@ -27,9 +28,9 @@ import fetcher
 BASE = "https://www.industry.gov.au/australian-trade-remedies-commission"
 CASE_LIST_URL = f"{BASE}/current-cases-and-electronic-public-record-epr"
 CASE_BASE = f"{BASE}/current-cases-and-electronic-public-record-epr"
-STATE_FILE = os.path.join(config.ROOT_DIR if hasattr(config, "ROOT_DIR") else
-                          os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                          "data", "atrc-state.json")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_FILE = os.path.join(ROOT, "data", "atrc-state.json")
+ALERTS_FILE = os.path.join(ROOT, "data", "case-alerts.json")
 
 SOURCE_NAME = "Australian Trade Remedies Commission"
 
@@ -156,7 +157,31 @@ def parse_case_context(page_html):
     m = re.search(r"Inquiry Period\s+([\d\w\s]+?to\s*[\d\w\s]+?)\s+Injury Examination", txt, flags=re.I)
     if m:
         ctx["inquiryPeriod"] = m.group(1).strip()
+    ctx["milestones"] = _milestones(ctx)
     return ctx
+
+
+# 案件关键节点（页面标签 → 中文标签）。顺序即时间轴顺序。
+MILESTONE_LABELS = [
+    ("initiation", "立案"),
+    ("initialSubmissions", "初始材料递交截止"),
+    ("pad", "初步肯定裁定 PAD 最早日"),
+    ("sef", "事实声明 SEF 最迟日"),
+    ("finalRec", "终裁建议最迟日"),
+]
+
+
+def _milestones(ctx):
+    """把案件页日期转成 [{key,label,date}]，date 为 YYYY-MM-DD。"""
+    out = []
+    for key, label in MILESTONE_LABELS:
+        raw = ctx.get(key)
+        if not raw:
+            continue
+        dt = _parse_au_date(raw)
+        if dt:
+            out.append({"key": key, "label": label, "date": dt.strftime("%Y-%m-%d")})
+    return out
 
 
 # ---------- 状态 ----------
@@ -220,16 +245,22 @@ def fetch_items(log=print):
                 0 if tracked else 1,
                 -(dt.timestamp() if dt else 0))
 
+    # 只抓两类案件：① 商品命中保温/建材关键词的；② 已跟踪且尚未抓到节点数据的
+    # （skipped 的无关案件不再重复抓，避免把 800+ 份无关 EPR 文档灌进管线）
+    def _tracked(case):
+        prev = known.get(case["caseNo"])
+        return bool(prev) and not prev.get("skipped")
+
     todo = [c for c in sorted(cases, key=priority)
-            if _relevant(c) or c["caseNo"] in known][: config.ATRC_MAX_CASE_FETCH]
+            if _relevant(c) or _tracked(c)][: config.ATRC_MAX_CASE_FETCH]
 
     items = []
     for case in todo:
         cn = case["caseNo"]
         prev = known.get(cn)
         changed = prev is None or (prev.get("lastUpdated") or "") != case["lastUpdated"]
-        if prev is not None and not changed:
-            continue                      # 案件未更新，不重复抓页面
+        if prev is not None and not changed and prev.get("milestones"):
+            continue                      # 案件未更新且已有节点，不必重复抓页面
         try:
             cpage, cch = pf.fetch(case["url"])
         except Exception as e:
@@ -239,13 +270,27 @@ def fetch_items(log=print):
         stats["fetched"] += 1
         html_text = cpage.decode("utf-8", "ignore")
         docs, (shown_from, total) = parse_epr(html_text)
-        if total > shown_from and total > len(docs):
-            log(f"[ATRC] 案件 {cn} EPR 分页未取全：显示 {len(docs)} / 共 {total} 份")
+        # EPR 分页：Drupal 视图每页 100 条，长案（691 有 834 份）不翻页会漏文件
+        if total > len(docs) and shown_from:
+            pages = math.ceil(total / shown_from)
+            for p in range(1, min(pages, config.ATRC_MAX_EPR_PAGES)):
+                try:
+                    ppage, _ = pf.fetch(f"{case['url']}?page={p}")
+                except Exception as e:
+                    log(f"[ATRC] 案件 {cn} 第 {p + 1} 页抓取失败: {e}")
+                    break
+                time.sleep(config.ATRC_FETCH_INTERVAL)
+                pdocs, _ = parse_epr(ppage.decode("utf-8", "ignore"))
+                if not pdocs:
+                    break
+                docs += pdocs
+            if len(docs) < total:
+                log(f"[ATRC] 案件 {cn} EPR 取到 {len(docs)} / 共 {total} 份（未翻满）")
         ctx = parse_case_context(html_text)
         seen_ids = set((prev or {}).get("docs") or [])
         new_docs = [d for d in docs if d["eprNo"] not in seen_ids]
-        if prev is None and first_run:
-            # 首次建档：历史文件一次性太多，只留最近几份，其余以后由状态比对补齐
+        if prev is None:
+            # 案件首见：历史文件可能几十上百份，只推最近几份，其余留在状态里按需比对
             new_docs = sorted(new_docs, key=lambda d: _parse_au_date(d["date"]) or datetime.min.replace(tzinfo=timezone.utc),
                                reverse=True)[: config.ATRC_FIRST_RUN_DOC_LIMIT]
 
@@ -291,6 +336,12 @@ def fetch_items(log=print):
             "lastUpdated": case["lastUpdated"],
             "docs": [d["eprNo"] for d in docs],
             "url": case["url"],
+            "milestones": ctx.get("milestones") or (prev or {}).get("milestones") or [],
+            "applicant": ctx.get("applicant") or (prev or {}).get("applicant") or "",
+            "goods": (ctx.get("goods") or (prev or {}).get("goods") or "")[:600],
+            "country": case["country"],
+            "caseType": case["caseType"],
+            "skipped": not _relevant(case),
             "firstSeen": (prev or {}).get("firstSeen") or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         }
 
@@ -311,6 +362,74 @@ def fetch_items(log=print):
     log(f"[ATRC] 新增文件 {stats['newDocs']} 份 / 新案件 {stats['newCases']} 个"
         f"（抓取案件页 {stats['fetched']} 个，通道 {stats['channel']}）")
     return items, stats
+
+
+# ---------- 案件节点倒计时提醒 ----------
+def build_alerts(today=None):
+    """从状态文件生成案件关键节点提醒（含倒计时）。
+
+    只取仍在跟踪的保温相关案件（skipped 的无关案件不进提醒）。
+    倒计时每次运行都重新算，案件页不必重复抓。
+    """
+    known = load_state().get("cases", {})
+    today = today or datetime.now(timezone.utc).date()
+    alerts = []
+    for cn, c in known.items():
+        if c.get("skipped"):
+            continue
+        # 只保留与保温/建材相关的案件（无关案件只记状态、不进提醒）
+        if not _relevant({"commodity": c.get("commodity", ""), "caseType": c.get("caseType", "")}):
+            continue
+        ms = c.get("milestones") or []
+        if not ms:
+            continue
+        items = []
+        for m in ms:
+            try:
+                d = datetime.strptime(m["date"], "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            left = (d - today).days
+            items.append({
+                "key": m["key"], "label": m["label"], "date": m["date"],
+                "daysLeft": left,
+                "state": "done" if left < 0 else ("today" if left == 0 else "upcoming"),
+            })
+        if not items:
+            continue
+        nxt = next((i for i in items if i["daysLeft"] >= 0), None)
+        alerts.append({
+            "caseNo": cn,
+            "commodity": c.get("commodity", ""),
+            "country": c.get("country", ""),
+            "caseType": c.get("caseType", ""),
+            "caseUrl": c.get("url", ""),
+            "applicant": c.get("applicant", ""),
+            "goods": c.get("goods", ""),
+            "lastUpdated": c.get("lastUpdated", ""),
+            "milestones": items,
+            "next": nxt,
+            "allPassed": nxt is None,
+        })
+    alerts.sort(key=lambda a: (a["next"]["daysLeft"] if a["next"] else 9999, a["caseNo"]))
+    return alerts
+
+
+def write_alerts(path=None, log=print):
+    """写 data/case-alerts.json。抓取异常导致提醒为空时保留原文件，不清空。"""
+    path = path or ALERTS_FILE
+    alerts = build_alerts()
+    if not alerts and os.path.exists(path):
+        log("[ATRC] 案件提醒为空（抓取异常），保留原文件")
+        return None
+    payload = {
+        "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "alerts": alerts,
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    log(f"[ATRC] 案件节点提醒已写入 {os.path.basename(path)}：{len(alerts)} 个案件")
+    return payload
 
 
 def _context_text(case, ctx, doc, page_html):

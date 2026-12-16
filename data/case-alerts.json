@@ -1,0 +1,60 @@
+{
+  "updatedAt": "2026-12-16T10:08:46+00:00",
+  "alerts": [
+    {
+      "caseNo": "723",
+      "commodity": "Certain glass wool",
+      "country": "China, Malaysia",
+      "caseType": "Investigation",
+      "caseUrl": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/723",
+      "applicant": "CSR Building Products Ltd & Fletcher Insulation Pty Ltd",
+      "goods": "Glass wool insulation products, being pre-formed segments, cut pieces, or rolls (commonly referred to as 'batts' or 'partition batts') of fibrous insulation material manufactured from glass fibres (commonly referred to as fibreglass or glass wool) or glass fibre variants/blends, suitable for thermal and/or acoustic insulation within buildings, with a declared density of between 6 and 48 kilograms per cubic metre and a thickness of between 50 and 300 millimetres (inclusive). Where the goods have a declared thermal resistance (R-value), the R-value is not less than R1.2 and not greater than R8.0",
+      "lastUpdated": "07/12/2026",
+      "milestones": [
+        {
+          "key": "initiation",
+          "label": "立案",
+          "date": "2026-10-23",
+          "daysLeft": -54,
+          "state": "done"
+        },
+        {
+          "key": "initialSubmissions",
+          "label": "初始材料递交截止",
+          "date": "2026-11-30",
+          "daysLeft": -16,
+          "state": "done"
+        },
+        {
+          "key": "pad",
+          "label": "初步肯定裁定 PAD 最早日",
+          "date": "2026-12-22",
+          "daysLeft": 6,
+          "state": "upcoming"
+        },
+        {
+          "key": "sef",
+          "label": "事实声明 SEF 最迟日",
+          "date": "2027-02-10",
+          "daysLeft": 56,
+          "state": "upcoming"
+        },
+        {
+          "key": "finalRec",
+          "label": "终裁建议最迟日",
+          "date": "2027-03-29",
+          "daysLeft": 103,
+          "state": "upcoming"
+        }
+      ],
+      "next": {
+        "key": "pad",
+        "label": "初步肯定裁定 PAD 最早日",
+        "date": "2026-12-22",
+        "daysLeft": 6,
+        "state": "upcoming"
+      },
+      "allPassed": false
+    }
+  ]
+}

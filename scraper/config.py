@@ -251,6 +251,8 @@ ATRC_RELEVANT_KEYWORDS = [
 ATRC_MAX_CASE_FETCH = 6
 # 首次建档时单个案件只推最近几份 EPR 文件，避免历史文件一次性涌进日报
 ATRC_FIRST_RUN_DOC_LIMIT = 5
+# 单个案件最多翻几页 EPR（每页 100 份；691 号案有 834 份，不翻页会漏文件）
+ATRC_MAX_EPR_PAGES = 6
 # 案件页之间的礼貌间隔（秒）。官网连打几轮会掐断连接，静置几十秒才恢复
 ATRC_FETCH_INTERVAL = 4
 # 取页通道顺序（直连 → jina 读者 → Wayback）。直连实测 20/20 成功、0.34 秒；

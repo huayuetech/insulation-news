@@ -7,6 +7,7 @@ const state = {
   items: [],
   countries: null,
   issues: [],                  // 最近若干期每日简报，新的在前
+  alerts: [],                  // 案件关键节点倒计时提醒（ATRC 等）
   view: 'featured',            // 'featured' | 'all' | 'daily'（左栏主视图）
   chip: 'all',                 // 'all' | 分类名（右侧二级筛选）
   impactFilter: null,          // null | 'high'
@@ -24,12 +25,13 @@ const countryFlags = {};
 /* ===== Init ===== */
 async function init() {
   applyTheme();
-  let newsRes, countriesRes, dailyRes;
+  let newsRes, countriesRes, dailyRes, alertsRes;
   try {
-    [newsRes, countriesRes, dailyRes] = await Promise.all([
+    [newsRes, countriesRes, dailyRes, alertsRes] = await Promise.all([
       fetch('data/news.json').then(r => r.json()),
       fetch('data/countries.json').then(r => r.json()),
       fetch('data/daily.json').then(r => r.json()).catch(() => null),  // 简报缺失不影响主页
+      fetch('data/case-alerts.json').then(r => r.json()).catch(() => null),  // 案件提醒缺失不影响主页
     ]);
   } catch (e) {
     // file:// 直接打开时 fetch 被浏览器拦截，降级使用 bundle.js 内嵌数据
@@ -38,11 +40,13 @@ async function init() {
     newsRes = d.news;
     countriesRes = d.countries;
     dailyRes = d.daily;
+    alertsRes = d.alerts;
   }
 
   state.items = newsRes.items;
   state.countries = countriesRes;
   state.issues = dailyRes?.issues || [];
+  state.alerts = alertsRes?.alerts || [];
   countriesRes.regions.forEach(r => r.countries.forEach(c => {
     countryFlags[c.code] = c.flag;
     countryFlags[c.name] = c.flag;
@@ -74,6 +78,7 @@ function render() {
   syncViewNav();
   renderChips();
   renderTimeline(filtered);
+  renderCaseAlerts();
   renderPolicyAlerts();
   renderTopics(filtered);
 }
@@ -323,6 +328,7 @@ function renderDaily() {
   document.getElementById('feedCount').textContent = state.issues.length ? `最近 ${state.issues.length} 期` : '';
   document.getElementById('emptyState').hidden = true;
   syncViewNav();
+  renderCaseAlerts();
   renderPolicyAlerts();
   renderTopics(state.items.filter(i => i.featured));
 
@@ -385,6 +391,90 @@ function renderIssueItem(item, issueDate) {
 }
 
 /* ===== 政策预警 ===== */
+/* ===== 案件关键节点倒计时 =====
+ * 数据来自 data/case-alerts.json：抓取管线把案件页的 Key Dates 存进状态文件，
+ * 每次运行重算倒计时（案件页没变化时不重复抓）。日报视图展开完整时间轴，
+ * 侧栏给精简版，所有视图都能看到。 */
+function renderCaseAlerts() {
+  const board = document.getElementById('caseAlertBoard');
+  const rail = document.getElementById('caseAlertRail');
+  const section = document.getElementById('caseAlertSection');
+  const count = document.getElementById('caseAlertCount');
+  const alerts = (state.alerts || []).map(a => withCountdown(a));
+
+  // 侧栏精简版
+  if (section) {
+    section.hidden = alerts.length === 0;
+    count.textContent = alerts.length;
+    rail.innerHTML = alerts.map(a => {
+      const n = a.next;
+      const left = n ? (n.daysLeft === 0 ? '就是今天' : `还有 ${n.daysLeft} 天`) : '节点已过完';
+      return `
+        <div class="alert-item case-alert-item ${n && n.daysLeft <= 7 ? 'urgent' : ''}"
+             data-url="${esc(a.caseUrl)}" title="点击查看案件页">
+          <div class="alert-item-title">${esc(a.caseNo)} 号案 · ${esc(a.commodity)}</div>
+          <div class="alert-item-country">${esc(a.country || '')}${a.caseType ? ' | ' + esc(a.caseType) : ''}</div>
+          <div class="alert-item-action">${n ? esc(n.label) : '无待到节点'} · ${esc(left)}</div>
+        </div>`;
+    }).join('');
+    rail.onclick = (e) => {
+      const el = e.target.closest('.case-alert-item');
+      if (el?.dataset.url) window.open(el.dataset.url, '_blank', 'noopener');
+    };
+  }
+
+  // 日报视图：完整时间轴
+  if (!board) return;
+  const isDaily = state.view === 'daily';
+  board.hidden = !(isDaily && alerts.length);
+  if (!isDaily || !alerts.length) { board.innerHTML = ''; return; }
+  board.innerHTML = alerts.map(renderCaseAlertCard).join('');
+}
+
+/* 倒计时按浏览器当天实时算，不依赖抓取当天生成的天数（漏跑几天也不会显示过期数字） */
+function daysUntil(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d)) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+
+function withCountdown(a) {
+  const steps = (a.milestones || []).map(m => {
+    const left = daysUntil(m.date);
+    return { ...m, daysLeft: left, state: left === null ? 'upcoming' : left < 0 ? 'done' : left === 0 ? 'today' : 'upcoming' };
+  });
+  const next = steps.find(s => s.daysLeft !== null && s.daysLeft >= 0) || null;
+  return { ...a, milestones: steps, next, allPassed: !next };
+}
+
+function renderCaseAlertCard(a) {
+  const n = a.next;
+  const head = n ? (n.daysLeft === 0 ? '就是今天' : `还有 ${n.daysLeft} 天`) : '全部节点已过完';
+  const steps = a.milestones.map(m => {
+    const cls = m.state === 'done' ? 'done' : m.state === 'today' ? 'today' : 'upcoming';
+    const extra = m.state === 'done' ? '已过' : m.daysLeft === 0 ? '今天' : `还有 ${m.daysLeft} 天`;
+    return `<li class="${cls}">
+      <span class="ca-dot" aria-hidden="true"></span>
+      <span class="ca-label">${esc(m.label)}</span>
+      <span class="ca-date">${esc(m.date)}</span>
+      <span class="ca-left">${esc(extra)}</span>
+    </li>`;
+  }).join('');
+  const applicant = a.applicant ? `<div class="ca-foot"><span>申请人</span>${esc(a.applicant)}</div>` : '';
+  const goods = a.goods ? `<div class="ca-foot"><span>商品范围</span>${esc(a.goods.slice(0, 180))}${a.goods.length > 180 ? '…' : ''}</div>` : '';
+  return `
+    <section class="case-alert-card ${n && n.daysLeft <= 7 ? 'urgent' : ''}">
+      <div class="ca-head">
+        <span class="ca-badge">案件倒计时</span>
+        <a class="ca-title" href="${esc(a.caseUrl)}" target="_blank" rel="noopener">${esc(a.caseNo)} 号案 · ${esc(a.commodity)}</a>
+        <span class="ca-next">${n ? esc(n.label) + ' · ' : ''}${esc(head)}</span>
+      </div>
+      <ol class="ca-timeline">${steps}</ol>
+      ${applicant}${goods}
+    </section>`;
+}
+
 function renderPolicyAlerts() {
   const container = document.getElementById('policyAlerts');
   const alerts = state.items

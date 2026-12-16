@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """ATRC 案件雷达解析测试（不联网，纯解析）"""
+import datetime
+import json
+import os
+import tempfile
 import unittest
 
 import atrc
@@ -98,6 +102,75 @@ class DateTest(unittest.TestCase):
 
     def test_bad_date_none(self):
         self.assertIsNone(atrc._parse_au_date("待定"))
+
+
+class MilestoneTest(unittest.TestCase):
+    def test_milestones_from_context(self):
+        ctx = {"initiation": "23 October 2026", "pad": "22 December 2026",
+               "sef": "10 February 2027", "finalRec": "29 March 2027"}
+        ms = atrc._milestones(ctx)
+        self.assertEqual([m["key"] for m in ms], ["initiation", "pad", "sef", "finalRec"])
+        self.assertEqual(ms[1]["date"], "2026-12-22")
+        self.assertEqual(ms[1]["label"], "初步肯定裁定 PAD 最早日")
+
+    def test_missing_date_dropped(self):
+        self.assertEqual(atrc._milestones({"pad": None}), [])
+
+
+class BuildAlertsTest(unittest.TestCase):
+    """倒计时与筛选逻辑（用临时状态文件，不联网）"""
+
+    def setUp(self):
+        self.tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        self.tmp.close()
+        self._orig = atrc.STATE_FILE
+        atrc.STATE_FILE = self.tmp.name
+
+    def tearDown(self):
+        atrc.STATE_FILE = self._orig
+        os.unlink(self.tmp.name)
+
+    def _write(self, cases):
+        with open(self.tmp.name, "w", encoding="utf-8") as f:
+            json.dump({"cases": cases}, f, ensure_ascii=False)
+
+    def test_countdown_and_next(self):
+        self._write({"723": {
+            "commodity": "Certain glass wool", "country": "China, Malaysia",
+            "caseType": "Investigation", "url": "u", "skipped": False,
+            "milestones": [
+                {"key": "initiation", "label": "立案", "date": "2026-10-23"},
+                {"key": "pad", "label": "PAD", "date": "2026-12-22"},
+                {"key": "sef", "label": "SEF", "date": "2027-02-10"},
+            ],
+        }})
+        alerts = atrc.build_alerts(today=datetime.date(2026, 12, 16))
+        self.assertEqual(len(alerts), 1)
+        a = alerts[0]
+        self.assertEqual(a["next"]["key"], "pad")
+        self.assertEqual(a["next"]["daysLeft"], 6)
+        self.assertEqual(a["milestones"][0]["state"], "done")
+        self.assertEqual(a["milestones"][1]["state"], "upcoming")
+
+    def test_skipped_case_excluded(self):
+        self._write({"999": {"commodity": "Aluminium extrusions", "caseType": "Review",
+                             "url": "u", "skipped": True,
+                             "milestones": [{"key": "pad", "label": "PAD", "date": "2026-12-20"}]}})
+        self.assertEqual(atrc.build_alerts(today=datetime.date(2026, 12, 16)), [])
+
+    def test_unrelated_case_excluded(self):
+        self._write({"998": {"commodity": "Aluminium windows & doors", "caseType": "Investigation",
+                             "url": "u", "skipped": False,
+                             "milestones": [{"key": "pad", "label": "PAD", "date": "2026-12-20"}]}})
+        self.assertEqual(atrc.build_alerts(today=datetime.date(2026, 12, 16)), [])
+
+    def test_all_passed_case_has_no_next(self):
+        self._write({"723": {"commodity": "Certain glass wool", "country": "CN",
+                             "caseType": "Investigation", "url": "u", "skipped": False,
+                             "milestones": [{"key": "initiation", "label": "立案", "date": "2026-01-07"}]}})
+        a = atrc.build_alerts(today=datetime.date(2026, 12, 16))[0]
+        self.assertIsNone(a["next"])
+        self.assertTrue(a["allPassed"])
 
 
 if __name__ == "__main__":

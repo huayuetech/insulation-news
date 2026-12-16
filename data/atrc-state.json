@@ -24,6 +24,37 @@
     "1"
    ],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/723",
+   "milestones": [
+    {
+     "key": "initiation",
+     "label": "立案",
+     "date": "2026-10-23"
+    },
+    {
+     "key": "initialSubmissions",
+     "label": "初始材料递交截止",
+     "date": "2026-11-30"
+    },
+    {
+     "key": "pad",
+     "label": "初步肯定裁定 PAD 最早日",
+     "date": "2026-12-22"
+    },
+    {
+     "key": "sef",
+     "label": "事实声明 SEF 最迟日",
+     "date": "2027-02-10"
+    },
+    {
+     "key": "finalRec",
+     "label": "终裁建议最迟日",
+     "date": "2027-03-29"
+    }
+   ],
+   "applicant": "CSR Building Products Ltd & Fletcher Insulation Pty Ltd",
+   "goods": "Glass wool insulation products, being pre-formed segments, cut pieces, or rolls (commonly referred to as 'batts' or 'partition batts') of fibrous insulation material manufactured from glass fibres (commonly referred to as fibreglass or glass wool) or glass fibre variants/blends, suitable for thermal and/or acoustic insulation within buildings, with a declared density of between 6 and 48 kilograms per cubic metre and a thickness of between 50 and 300 millimetres (inclusive). Where the goods have a declared thermal resistance (R-value), the R-value is not less than R1.2 and not greater than R8.0",
+   "country": "China, Malaysia",
+   "caseType": "Investigation",
    "firstSeen": "2026-12-16"
   },
   "693": {
@@ -31,8 +62,13 @@
    "lastUpdated": "16/12/2026",
    "docs": [],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/693",
-   "skipped": true,
-   "firstSeen": "2026-12-16"
+   "milestones": [],
+   "applicant": "Nufarm Limited",
+   "goods": "The 2,4-D covered by the anti-dumping measures includes: sodium salt 2,4-D acid 2,4-D intermediate products (salts and esters), including iso butyl ester technical ethyl ester technical 2 ethyl hexyl ester technical dimethylamine and iso-propylamine 2,4-D fully formulated products, and all other forms of 2,4-D. Further information on the goods, including exclusions, can be found in ADN below.",
+   "country": "China",
+   "caseType": "Anti-Circumvention",
+   "firstSeen": "2026-12-16",
+   "skipped": true
   },
   "732": {
    "commodity": "Aluminium extrusions",
@@ -87,16 +123,26 @@
    "lastUpdated": "15/12/2026",
    "docs": [],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/691",
-   "skipped": true,
-   "firstSeen": "2026-12-16"
+   "milestones": [],
+   "applicant": "Ventora Group Pty Ltd & Australian Glass and Window Association",
+   "goods": "Aluminium windows and doors, whether fully or partially assembled, including their frames, panels, and sashes, with or without glass, whether or not thermally broken, whether or not including hardware, up to the following dimensions: for window assemblies or partial assemblies (including window frames, panels and sashes), up to and including 3.0 metres high and up to and including 4.0 metres wide; and for door assemblies or partial assemblies (including door frames, panels and sashes), up to and including 3.0 metres high and up to and including 7.0 metres wide. Further Information “Fully assem",
+   "country": "China",
+   "caseType": "Investigation",
+   "firstSeen": "2026-12-16",
+   "skipped": true
   },
   "722": {
    "commodity": "Aluminium zinc coated steel",
    "lastUpdated": "16/12/2026",
    "docs": [],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/722",
-   "skipped": true,
-   "firstSeen": "2026-12-16"
+   "milestones": [],
+   "applicant": "Shandong Shinmade Material Tech Co., Ltd.",
+   "goods": "Flat rolled products of iron and non-alloy steel of a width equal to or greater than 600mm, plated or coated with aluminium-zinc alloys, not painted, whether or not including resin coating. Further Information The amount of aluminium zinc coating on the steel is described as its coating mass and is nominated in grams per metre squared (g/m 2 ) with the prefix being AZ (Aluminium Zinc). Common coating masses used are: AZ200, AZ150, AZ100, AZ70. The commission understands from previous inquiries that trade and other names often used to describe aluminium zinc coated steel include: ZINCALUME® ste",
+   "country": "China",
+   "caseType": "Accelerated Review",
+   "firstSeen": "2026-12-16",
+   "skipped": true
   },
   "731": {
    "commodity": "Aluminium zinc coated steel (≥600mm)",
@@ -175,8 +221,13 @@
    "lastUpdated": "15/12/2026",
    "docs": [],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/710",
-   "skipped": true,
-   "firstSeen": "2026-12-16"
+   "milestones": [],
+   "applicant": "",
+   "goods": "The goods subject to the anti-dumping measures and this inquiry are the goods according to ADN2026/064, published following anti-circumvention inquiry 685. The goods as described in the relevant notices are outlined below. Notice under section 269TG(2) Certain hollow structural sections (the goods) classified to tariff subheadings 7306.30.00 (statistical codes 31, 32, 33, 34, 35, 36 and 37), 7306.61.00 (statistical codes 21, 22 and 25) and 7306.69.00 (statistical code 10) in Schedule 3 of the Customs Tariff Act 1995. and Certain hollow structural sections (the goods) classified to tariff subhe",
+   "country": "China, Korea, Malaysia, Taiwan",
+   "caseType": "Continuation",
+   "firstSeen": "2026-12-16",
+   "skipped": true
   },
   "EX0105": {
    "commodity": "Hot rolled coil steel",
@@ -231,8 +282,13 @@
    "lastUpdated": "16/12/2026",
    "docs": [],
    "url": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/724",
-   "skipped": true,
-   "firstSeen": "2026-12-16"
+   "milestones": [],
+   "applicant": "",
+   "goods": "Structural timber, whether solid-sawn or engineered (Laminated Veneer Lumber), whether or not treated, having a cross-sectional area of less than 150cm². Further information The goods are structural timber, stress-graded or suitable for stress-grading to relevant Australian and New Zealand standards (including AS/NZS 1748, AS/NZS 4357, AS 2082, and AS 2858), with a characteristic mean Modulus of Elasticity (MOE) within the range of 6,900 to 15,200 megapascals (MPa) (inclusive). The goods encompass the full range of structural timber products used in residential, commercial, and industrial fram",
+   "country": "China",
+   "caseType": "Investigation",
+   "firstSeen": "2026-12-16",
+   "skipped": true
   },
   "699": {
    "commodity": "Titanium dioxide",
