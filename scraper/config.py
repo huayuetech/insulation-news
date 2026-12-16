@@ -212,6 +212,28 @@ HTML_SOURCES = [
         "item_re": (r'itemprop="datePublished">(?:<[^>]+>[^<]*</[^>]+>)*(?P<date>\w+ \d{1,2}, \d{4})</li>'
                     r'(?:(?!datePublished)[\s\S])*?entry-title">\s*<a href="(?P<link>[^"]+)"[^>]*>(?P<title>[\s\S]*?)</a>'),
     },
+    # 澳大利亚第二批（2026-12-16 接入）。fetch_body：标题信息不足，补抓正文开头给 AI 判断
+    {
+        "name": "ABCB",
+        "url": "https://www.abcb.gov.au/news",
+        "tier": "T1",          # 澳洲建筑规范委员会，NCC 官方发布方
+        "sourceType": "官方源",
+        "trusted": True,       # 每月约 1-3 条，标题常为 "CEO Update"，跳过关键词预筛
+        "fetch_body": True,
+        "item_re": (r'image-card-meta">\s*(?P<date>\d{1,2} \w{3,9} \d{4})\s*</div>\s*'
+                    r'<div class="image-card-title[^"]*"><a href="(?P<link>[^"]+)"[^>]*>(?P<title>[\s\S]*?)</a>'),
+    },
+    {
+        "name": "Australian Treasury",
+        "url": "https://treasury.gov.au/media-release",
+        "tier": "T1",          # 建筑部长会议公报，决定 NCC 修订方向
+        "sourceType": "官方源",
+        "trusted": True,
+        "fetch_body": True,
+        "keep_re": r"building[- ]ministers",   # 其余为金融、原住民事务等公报
+        "item_re": (r'<a href="(?P<link>/media-release/[^"]+)" hreflang="en">(?P<title>[\s\S]*?)</a>\s*</p>\s*</div>\s*'
+                    r'<div[^>]*field--name-field-date-range[^>]*><time datetime="(?P<date>[^"]+)"'),
+    },
 ]
 
 # 网页变化哨兵（T1 政府/标准源，无 RSS、页面结构乱，只监测"是否更新"不解析内容）
@@ -302,7 +324,9 @@ WATCH_SOURCES = [
     },
 ]
 
-# Google News RSS 关键词组（兜底网）：(语言, 关键词)
+# Google News RSS 关键词组（兜底网）：(语言, 关键词[, 组级设置])
+# 组级设置可选：window 时间窗、trusted 跳过预筛、source/tier/sourceType 固定来源标签、context 告诉 AI 的检索背景、
+# untitled 原文无标题时的固定文案
 # 默认排序会混入大量旧文（实测 100 条里近 30 天不足 10 条），必须用 when: 限定时间窗。
 GOOGLE_NEWS_WINDOW = "7d"
 GOOGLE_NEWS_QUERIES = [
@@ -320,8 +344,23 @@ GOOGLE_NEWS_QUERIES = [
     ("en", '("green building" OR "building code" OR "energy efficiency" OR insulation) (Saudi OR UAE OR Qatar OR Kuwait OR Oman) buildings'),
     ("en", '("building energy code" OR "green building" OR "energy efficiency") (Malaysia OR Thailand OR Indonesia) buildings'),
     ("en", '(insulation OR rockwool OR "glass wool") India (ECBC OR BIS OR plant OR building)'),
-    # 澳大利亚：NCC（国家建筑规范）修订与能效要求。注意：反倾销案（如 723 号玻璃棉案）此处搜不到，需直接看 ATRC 官网
+    # 澳大利亚：NCC（国家建筑规范）修订与能效要求
     ("en-AU", '("National Construction Code" OR "NCC 2025" OR NatHERS OR CodeMark) (insulation OR "energy efficiency")'),
+    # 澳洲贸易救济委员会（ATRC）：官网拒绝程序访问(403)，改查 Google News 对该站的收录。
+    # 能发现新立案，但收录不全（723 号案官网 18 份文件只收录 2 份），不能替代人工看案件页。
+    ("en-AU", 'site:industry.gov.au ("glass wool" OR glasswool OR rockwool OR "mineral wool" OR "insulation batts")', {
+        "window": "30d", "trusted": True,
+        "source": "Australian Trade Remedies Commission", "tier": "T1", "sourceType": "官方源",
+        "untitled": {"title": "澳洲贸易救济委员会发布一份玻璃棉相关文件（标题未识别）",
+                     "summary": "官网文件未标注标题，内容未经识别，可能与 723 号玻璃棉反倾销案有关，请打开原文确认。",
+                     "impactNote": "内容待人工确认", "topic": ""},
+        "context": ("Official document on the website of the Australian Department of Industry, home of the Australian Trade "
+                    "Remedies Commission (formerly Anti-Dumping Commission, Australia, AU). It was found by searching that site for "
+                    "glass wool / mineral wool insulation, so it mentions these products. Known case: Investigation 723, alleged "
+                    "dumping and subsidisation of glass wool insulation batts exported from China and Malaysia, initiated "
+                    "23 October 2026. Only the title and date are known; do not state any finding, rate or decision "
+                    "that the title does not say."),
+    }),
     # 防火与工业保温
     ("en", '(cladding OR insulation) (combustible OR "non-combustible" OR "fire safety") building regulation'),
     ("en", '"pipe insulation" OR "industrial insulation" OR "cryogenic insulation"'),

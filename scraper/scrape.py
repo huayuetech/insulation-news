@@ -90,8 +90,9 @@ def parse_date(s, tz_hours=0):
     return dt
 
 def parse_html_list(html_bytes, src):
-    """解析无 RSS 的新闻列表页：item_re 需含命名组 link/title/date，可选 desc"""
-    items, seen = [], set()
+    """解析无 RSS 的新闻列表页：item_re 需含命名组 link/title/date，可选 desc。
+    返回 (保留的条目, 页面解析出的总条数)；keep_re 只留标题或链接匹配的条目"""
+    items, seen, parsed = [], set(), 0
     page = html_bytes.decode("utf-8", "ignore")
     clean = lambda x: strip_html(html.unescape(html.unescape(x or "")))
     for m in re.finditer(src["item_re"], page):
@@ -101,6 +102,9 @@ def parse_html_list(html_bytes, src):
         if not title or dt is None or link in seen:
             continue
         seen.add(link)
+        parsed += 1
+        if src.get("keep_re") and not re.search(src["keep_re"], title + " " + link, re.I):
+            continue
         items.append({
             "titleOriginal": title,
             "summaryOriginal": clean(g.get("desc"))[:600],
@@ -110,8 +114,31 @@ def parse_html_list(html_bytes, src):
             "sourceType": src["sourceType"],
             "date": dt.astimezone(timezone.utc).strftime("%Y-%m-%d"),
             "_dt": dt,
+            "_fetchBody": src.get("fetch_body", False),
         })
-    return items
+    return items, parsed
+
+def extract_body(html_bytes, limit=1500):
+    """取正文段落开头，供标题信息不足的官方源（如 "CEO Update"）交给 AI 判断"""
+    page = html_bytes.decode("utf-8", "ignore")
+    m = re.search(r"<main[\s\S]*?</main>", page)
+    page = re.sub(r"<(script|style|nav|form|header|footer)\b[\s\S]*?</\1>", " ", m.group(0) if m else page)
+    paras = [strip_html(html.unescape(p)) for p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", page)]
+    return " ".join(p for p in paras if len(p) > 40 and "Skip to main content" not in p)[:limit]
+
+def fill_bodies(items):
+    """只对通过预筛的条目补抓正文；失败时保留原条目，仅凭标题处理"""
+    for it in items:
+        if not it.get("_fetchBody"):
+            continue
+        try:
+            body = extract_body(http_get(it["sourceUrl"]))
+        except Exception as e:
+            print(f"[正文抓取失败] {it['source']}: {e}")
+            continue
+        if body:
+            it["summaryOriginal"] = body
+            it["_aiChars"] = len(body)
 
 _XML_ENTITIES = {b"amp", b"lt", b"gt", b"quot", b"apos"}
 
@@ -159,6 +186,23 @@ def parse_rss(xml_bytes, source_name, tier, source_type, tz_hours=0):
         print(f"[抓取异常] {source_name}: {undated} 条日期无法识别，已跳过")
     return items
 
+def apply_query_options(item, opt):
+    """关键词组的组级设置：限定到某个官方站时，用固定来源/等级，并把检索背景告诉 AI"""
+    if not opt:
+        return
+    item["_trusted"] = opt.get("trusted", False)
+    item["source"] = opt.get("source", item["source"])
+    item["sourceTier"] = opt.get("tier", item["sourceTier"])
+    item["sourceType"] = opt.get("sourceType", item["sourceType"])
+    if item["titleOriginal"].lower() == "untitled":
+        # PDF 无标题：原文标题加日期避免彼此误判重复；中文用固定文案，不让 AI 猜内容
+        item["titleOriginal"] = f"{item['source']} document, title unavailable ({item['date']})"
+        if opt.get("untitled"):
+            item["_fixed"] = dict(opt["untitled"])
+    if opt.get("context"):
+        item["summaryOriginal"] = opt["context"]
+        item["_aiChars"] = len(opt["context"])
+
 def fetch_all():
     raw = []
     HEALTH["sources"] = len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES)
@@ -178,20 +222,21 @@ def fetch_all():
             HEALTH["failed"].append(src["name"])
     for src in config.HTML_SOURCES:
         try:
-            got = parse_html_list(http_get(src["url"]), src)
+            got, parsed = parse_html_list(http_get(src["url"]), src)
             for g in got:
                 g["_trusted"] = src["trusted"]
-            # 页面改版时正则会失配，0 条即视为异常
-            print(f"[{'抓取' if got else '抓取异常'}] {src['name']}（网页）: {len(got)} 条")
-            if not got:
+            # 页面改版时正则会失配，解析 0 条即视为异常（被 keep_re 滤掉的不算异常）
+            print(f"[{'抓取' if parsed else '抓取异常'}] {src['name']}（网页）: {len(got)} 条")
+            if not parsed:
                 HEALTH["failed"].append(src["name"])
             raw += got
         except Exception as e:
             print(f"[抓取失败] {src['name']}: {e}")
             HEALTH["failed"].append(src["name"])
-    for lang, q in config.GOOGLE_NEWS_QUERIES:
+    for lang, q, *rest in config.GOOGLE_NEWS_QUERIES:
+        opt = rest[0] if rest else {}
         url = config.GOOGLE_NEWS_URL.format(
-            q=urllib.parse.quote(f"{q} when:{config.GOOGLE_NEWS_WINDOW}"),
+            q=urllib.parse.quote(f"{q} when:{opt.get('window', config.GOOGLE_NEWS_WINDOW)}"),
             loc=config.GOOGLE_NEWS_LOCALES[lang])
         try:
             data = http_get(url)
@@ -203,6 +248,7 @@ def fetch_all():
                 if m:
                     g["source"] = m.group(1).strip()
                     g["titleOriginal"] = g["titleOriginal"][: m.start()].strip()
+                apply_query_options(g, opt)
             print(f"[抓取] Google News [{q[:30]}...]: {len(got)} 条")
             raw += got
         except Exception as e:
@@ -326,7 +372,7 @@ def ai_process(items):
         batch = items[start : start + config.AI_BATCH_SIZE]
         lines = []
         for i, it in enumerate(batch):
-            lines.append(f"{i}. [{it['source']}] {it['titleOriginal']}\n   {it['summaryOriginal'][:300]}")
+            lines.append(f"{i}. [{it['source']}] {it['titleOriginal']}\n   {it['summaryOriginal'][:it.get('_aiChars', 300)]}")
         prompt = AI_PROMPT.replace("{items}", "\n".join(lines))
         print(f"[AI] 处理第 {start+1}-{start+len(batch)} 条...")
         HEALTH["aiBatches"] += 1
@@ -413,6 +459,7 @@ def assemble(items, ai_results, code2region):
             "relatedIds": [],
             "topic": ai.get("topic", ""),
         })
+        out[-1].update(it.get("_fixed", {}))
     return out
 
 # ---------- 输出 ----------
@@ -535,6 +582,7 @@ def main():
     print("=== 第2步 预筛+去重 ===")
     fresh = prefilter(raw, existing_urls, existing_titles)
     print(f"送AI处理: {len(fresh)} 条")
+    fill_bodies(fresh)
 
     print("=== 第3步 AI 处理 ===")
     ai_results = ai_process(fresh)
