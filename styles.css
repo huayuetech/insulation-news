@@ -501,3 +501,13 @@ a.nav-item{text-decoration:none}
 }
 .side-menu-item:hover{background:var(--bg-hover);color:var(--text)}
 .side-menu-icon{font-size:.9rem;width:18px;text-align:center;flex-shrink:0}
+
+/* ===== 每日简报 ===== */
+.chip-bar[hidden]{display:none}
+.issue-section{font-size:.8rem;font-weight:700;color:var(--text-2);margin-top:4px}
+.issue-note{padding:14px 16px;border:1px dashed var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text-2)}
+.issue-note.warn{border-color:var(--orange)}
+.issue-link{font-size:.76rem;color:var(--text-2);margin-bottom:8px;overflow-wrap:anywhere}
+.issue-link a{color:var(--accent)}
+.issue-gap{font-size:.72rem;color:var(--text-3);overflow-wrap:anywhere}
+.issue-date{flex-shrink:0;white-space:nowrap;margin-left:8px}

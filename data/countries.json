@@ -8,7 +8,9 @@
         { "code": "ID", "name": "印尼", "flag": "🇮🇩" },
         { "code": "TH", "name": "泰国", "flag": "🇹🇭" },
         { "code": "PH", "name": "菲律宾", "flag": "🇵🇭" },
-        { "code": "MY", "name": "马来西亚", "flag": "🇲🇾" }
+        { "code": "MY", "name": "马来西亚", "flag": "🇲🇾" },
+        { "code": "SG", "name": "新加坡", "flag": "🇸🇬" },
+        { "code": "KH", "name": "柬埔寨", "flag": "🇰🇭" }
       ]
     },
     {
@@ -19,7 +21,10 @@
         { "code": "AE", "name": "阿联酋", "flag": "🇦🇪" },
         { "code": "QA", "name": "卡塔尔", "flag": "🇶🇦" },
         { "code": "KW", "name": "科威特", "flag": "🇰🇼" },
-        { "code": "BH", "name": "巴林", "flag": "🇧🇭" }
+        { "code": "BH", "name": "巴林", "flag": "🇧🇭" },
+        { "code": "OM", "name": "阿曼", "flag": "🇴🇲" },
+        { "code": "IL", "name": "以色列", "flag": "🇮🇱" },
+        { "code": "IR", "name": "伊朗", "flag": "🇮🇷" }
       ]
     },
     {
@@ -31,7 +36,12 @@
         { "code": "GB", "name": "英国", "flag": "🇬🇧" },
         { "code": "FR", "name": "法国", "flag": "🇫🇷" },
         { "code": "PL", "name": "波兰", "flag": "🇵🇱" },
-        { "code": "TR", "name": "土耳其", "flag": "🇹🇷" }
+        { "code": "TR", "name": "土耳其", "flag": "🇹🇷" },
+        { "code": "IT", "name": "意大利", "flag": "🇮🇹" },
+        { "code": "ES", "name": "西班牙", "flag": "🇪🇸" },
+        { "code": "CZ", "name": "捷克", "flag": "🇨🇿" },
+        { "code": "HU", "name": "匈牙利", "flag": "🇭🇺" },
+        { "code": "IE", "name": "爱尔兰", "flag": "🇮🇪" }
       ]
     },
     {
@@ -66,7 +76,9 @@
       "countries": [
         { "code": "ZA", "name": "南非", "flag": "🇿🇦" },
         { "code": "EG", "name": "埃及", "flag": "🇪🇬" },
-        { "code": "NG", "name": "尼日利亚", "flag": "🇳🇬" }
+        { "code": "NG", "name": "尼日利亚", "flag": "🇳🇬" },
+        { "code": "MA", "name": "摩洛哥", "flag": "🇲🇦" },
+        { "code": "KE", "name": "肯尼亚", "flag": "🇰🇪" }
       ]
     },
     {

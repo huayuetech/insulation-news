@@ -6,7 +6,8 @@
 const state = {
   items: [],
   countries: null,
-  view: 'featured',            // 'featured' | 'all'（左栏主视图）
+  issues: [],                  // 最近若干期每日简报，新的在前
+  view: 'featured',            // 'featured' | 'all' | 'daily'（左栏主视图）
   chip: 'all',                 // 'all' | 分类名（右侧二级筛选）
   impactFilter: null,          // null | 'high'
   selectedCountries: new Set(),
@@ -23,11 +24,12 @@ const countryFlags = {};
 /* ===== Init ===== */
 async function init() {
   applyTheme();
-  let newsRes, countriesRes;
+  let newsRes, countriesRes, dailyRes;
   try {
-    [newsRes, countriesRes] = await Promise.all([
+    [newsRes, countriesRes, dailyRes] = await Promise.all([
       fetch('data/news.json').then(r => r.json()),
       fetch('data/countries.json').then(r => r.json()),
+      fetch('data/daily.json').then(r => r.json()).catch(() => null),  // 简报缺失不影响主页
     ]);
   } catch (e) {
     // file:// 直接打开时 fetch 被浏览器拦截，降级使用 bundle.js 内嵌数据
@@ -35,10 +37,12 @@ async function init() {
     if (!d) throw e;
     newsRes = d.news;
     countriesRes = d.countries;
+    dailyRes = d.daily;
   }
 
   state.items = newsRes.items;
   state.countries = countriesRes;
+  state.issues = dailyRes?.issues || [];
   countriesRes.regions.forEach(r => r.countries.forEach(c => {
     countryFlags[c.code] = c.flag;
     countryFlags[c.name] = c.flag;
@@ -54,6 +58,10 @@ async function init() {
 
 /* ===== Render ===== */
 function render() {
+  const isDaily = state.view === 'daily';
+  document.getElementById('chipBar').hidden = isDaily;
+  if (isDaily) { renderDaily(); return; }
+
   const filtered = getFilteredItems();
   const viewLabel = state.view === 'featured' ? '精选' : '全部动态';
   const chipLabel = state.chip === 'all' ? '' : ' · ' + state.chip;
@@ -303,6 +311,79 @@ function renderCard(item) {
   `;
 }
 
+/* ===== 每日简报 =====
+ * 每期只含当期首次入选的资讯，不受左侧国家/时间/搜索筛选影响 */
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderDaily() {
+  document.getElementById('feedTitle').textContent = '每日简报';
+  document.getElementById('feedCoverage').textContent = '每期只收新增重点，不重复刊登';
+  document.getElementById('feedCount').textContent = state.issues.length ? `最近 ${state.issues.length} 期` : '';
+  document.getElementById('emptyState').hidden = true;
+  syncViewNav();
+  renderPolicyAlerts();
+  renderTopics(state.items.filter(i => i.featured));
+
+  document.getElementById('timeline').innerHTML = state.issues.length
+    ? state.issues.map(renderIssue).join('')
+    : '<div class="issue-note">首期简报将在下一次出刊后显示。</div>';
+}
+
+function renderIssue(issue) {
+  const d = new Date(issue.date + 'T00:00:00');
+  const n = issue.sections.reduce((sum, s) => sum + s.items.length, 0);
+  let body;
+  if (issue.status === 'failed') {
+    body = '<div class="issue-note warn">本期采集异常，未能出刊。这不代表当天没有新闻。</div>';
+  } else if (n === 0) {
+    body = '<div class="issue-note">本期暂无重要新增。</div>';
+  } else {
+    body = issue.sections.map(s => `
+      <h4 class="issue-section">${esc(s.title)}</h4>
+      ${s.items.map(i => renderIssueItem(i, issue.date)).join('')}`).join('');
+  }
+  const gaps = [];
+  if (issue.status !== 'failed') {
+    if (issue.failedSources?.length) gaps.push(`${issue.failedSources.length} 个来源未取到内容：${issue.failedSources.join('、')}`);
+    if (issue.aiIncomplete) gaps.push('部分资讯未完成 AI 处理，将在后续补收');
+  }
+  return `
+    <section class="day-group">
+      <div class="day-header">
+        <h3>${d.getMonth() + 1}月${d.getDate()}日</h3>
+        <span class="day-week">${WEEKDAYS[d.getDay()]}</span>
+        <span class="day-count">${n ? `新增 ${n} 条` : ''}</span>
+      </div>
+      <div class="day-items">
+        ${body}
+        ${gaps.length ? `<div class="issue-gap">覆盖提示：${esc(gaps.join('；'))}</div>` : ''}
+      </div>
+    </section>`;
+}
+
+function renderIssueItem(item, issueDate) {
+  const late = (new Date(issueDate) - new Date(item.date)) / 86400000 > 7;
+  const related = (item.related || []).map(r =>
+    `<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.source)}</a>`).join('、');
+  return `
+    <article class="news-card ${item.impact === 'high' ? 'impact-high' : item.impact === 'medium' ? 'impact-medium' : ''}">
+      <div class="t-dot" aria-hidden="true"></div>
+      <div class="card-header"><div class="card-title">
+        <a href="${esc(item.sourceUrl)}" target="_blank" rel="noopener">${esc(item.title)}</a>
+      </div></div>
+      <p class="card-summary">${esc(item.summary)}</p>
+      ${item.impactNote ? `<div class="card-reason"><span>为什么值得看</span>${esc(item.impactNote)}</div>` : ''}
+      ${item.followUpOf ? `<div class="issue-link">可能是后续报道，${esc(item.followUpOf.issue)} 曾刊登：${esc(item.followUpOf.title)}</div>` : ''}
+      ${related ? `<div class="issue-link">其他报道：${related}</div>` : ''}
+      <div class="card-footer">
+        <div class="card-source"><span>${countryFlags[item.country] || ''} ${esc(getCountryName(item.country))}</span><span>${esc(item.source)}</span></div>
+        <span class="issue-date">${late ? '补收 · ' : ''}原文 ${esc(item.date)}</span>
+      </div>
+    </article>`;
+}
+
 /* ===== 政策预警 ===== */
 function renderPolicyAlerts() {
   const container = document.getElementById('policyAlerts');
@@ -396,7 +477,13 @@ function renderCountryDropdown(query) {
   dropdown.innerHTML = html || '<div class="combo-empty">没有匹配的国家</div>';
 }
 
+/* 简报不受筛选影响：在简报页动用筛选时转到全部动态，避免操作后毫无反应 */
+function leaveDaily() {
+  if (state.view === 'daily') state.view = 'all';
+}
+
 function toggleCountry(code) {
+  leaveDaily();
   if (state.selectedCountries.has(code)) {
     state.selectedCountries.delete(code);
   } else {
@@ -432,12 +519,14 @@ function bindEvents() {
   document.getElementById('searchInput').addEventListener('input', (e) => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
+      leaveDaily();
       state.searchQuery = e.target.value.trim();
       render();
     }, 250);
   });
 
   document.getElementById('timeFilter').addEventListener('change', (e) => {
+    leaveDaily();
     state.timeFilter = e.target.value;
     render();
   });

@@ -41,6 +41,10 @@ API_KEY = os.environ.get("AIHUBMIX_API_KEY", "")
 BASE_URL = os.environ.get("AIHUBMIX_BASE_URL", "https://api.aihubmix.com/v1")
 MODEL = os.environ.get("AI_MODEL", "deepseek-v4-flash")
 NOW = datetime.now(timezone.utc)
+TAIPEI = timezone(timedelta(hours=8))
+
+# 本次运行的采集健康状况，写入日报供读者判断覆盖是否完整
+HEALTH = {"sources": 0, "failed": [], "aiBatches": 0, "aiFailed": 0}
 
 # ---------- RSS 抓取 ----------
 def http_get(url, timeout=30):
@@ -143,6 +147,7 @@ def parse_rss(xml_bytes, source_name, tier, source_type, tz_hours=0):
 
 def fetch_all():
     raw = []
+    HEALTH["sources"] = len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES)
     for src in config.RSS_SOURCES:
         try:
             data = http_get(src["url"])
@@ -151,9 +156,12 @@ def fetch_all():
             for g in got:
                 g["_trusted"] = src["trusted"]
             print(f"[抓取] {src['name']}: {len(got)} 条")
+            if not got:
+                HEALTH["failed"].append(src["name"])
             raw += got
         except Exception as e:
             print(f"[抓取失败] {src['name']}: {e}")
+            HEALTH["failed"].append(src["name"])
     for src in config.HTML_SOURCES:
         try:
             got = parse_html_list(http_get(src["url"]), src)
@@ -161,9 +169,12 @@ def fetch_all():
                 g["_trusted"] = src["trusted"]
             # 页面改版时正则会失配，0 条即视为异常
             print(f"[{'抓取' if got else '抓取异常'}] {src['name']}（网页）: {len(got)} 条")
+            if not got:
+                HEALTH["failed"].append(src["name"])
             raw += got
         except Exception as e:
             print(f"[抓取失败] {src['name']}: {e}")
+            HEALTH["failed"].append(src["name"])
     for lang, q in config.GOOGLE_NEWS_QUERIES:
         url = config.GOOGLE_NEWS_URL.format(
             q=urllib.parse.quote(f"{q} when:{config.GOOGLE_NEWS_WINDOW}"),
@@ -182,6 +193,7 @@ def fetch_all():
             raw += got
         except Exception as e:
             print(f"[抓取失败] Google News: {e}")
+            HEALTH["failed"].append(f"Google News: {q[:40]}")
     return raw
 
 # ---------- 预筛与去重 ----------
@@ -303,12 +315,18 @@ def ai_process(items):
             lines.append(f"{i}. [{it['source']}] {it['titleOriginal']}\n   {it['summaryOriginal'][:300]}")
         prompt = AI_PROMPT.replace("{items}", "\n".join(lines))
         print(f"[AI] 处理第 {start+1}-{start+len(batch)} 条...")
+        HEALTH["aiBatches"] += 1
         try:
             content = ai_chat(prompt)
         except Exception as e:
             print(f"  [AI失败，跳过本批] {e}")
+            HEALTH["aiFailed"] += 1
             continue
-        for obj in parse_json_array(content):
+        parsed = parse_json_array(content)
+        if not parsed:
+            print("  [AI失败，跳过本批] 返回内容无法解析")
+            HEALTH["aiFailed"] += 1
+        for obj in parsed:
             idx = obj.get("idx")
             if isinstance(idx, int) and 0 <= idx < len(batch):
                 results[start + idx] = obj
@@ -368,6 +386,7 @@ def assemble(items, ai_results, code2region):
             "sourceTier": it["sourceTier"],
             "sourceType": it["sourceType"],
             "date": it["date"],
+            "firstSeen": NOW.astimezone(TAIPEI).isoformat(timespec="seconds"),
             "score": score,
             "substance": substance,
             "featured": featured,
@@ -383,29 +402,96 @@ def assemble(items, ai_results, code2region):
     return out
 
 # ---------- 输出 ----------
-def generate_daily(all_items):
-    today_str = NOW.strftime("%Y-%m-%d")
-    recent = [i for i in all_items if i["featured"]]
+REPORTS_DIR = os.path.join(DATA_DIR, "daily-reports")
+
+def load_issues(reports_dir):
+    """读取全部已出日报，{日期: 日报}。日报文件本身就是"已刊登"台账。"""
+    issues = {}
+    if os.path.isdir(reports_dir):
+        for fn in os.listdir(reports_dir):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", fn):
+                with open(os.path.join(reports_dir, fn), encoding="utf-8") as f:
+                    issues[fn[:-5]] = json.load(f)
+    return issues
+
+def same_event(a, b):
+    """疑似同一事件：国别相容，且原文标题词重合度 >= 0.5"""
+    if a["country"] != b["country"] and "GLOBAL" not in (a["country"], b["country"]):
+        return False
+    return jaccard(a.get("titleOriginal", ""), b.get("titleOriginal", "")) >= 0.5
+
+def generate_daily(all_items, health, now, reports_dir):
+    """每个台北日期出一期，只收从未刊登过的精选资讯。返回新出的日报，未出刊返回 None。
+    - 当天 DAILY_ISSUE_HOUR 点后的首次运行出刊，重跑不改写；之后入库的进下一期
+    - 采集或 AI 全部失败时写 status=failed 占位，当天后续运行成功可补出
+    - 每版块最多 DAILY_SECTION_MAX 条，超出的顺延到下一期"""
+    local = now.astimezone(TAIPEI)
+    date_str = local.strftime("%Y-%m-%d")
+    issues = load_issues(reports_dir)
+    if date_str in issues and issues[date_str].get("status") != "failed":
+        print(f"[日报] {date_str} 已出刊，不改写")
+        return None
+    if local.hour < config.DAILY_ISSUE_HOUR:
+        print(f"[日报] 未到出刊时间（台北时间 {config.DAILY_ISSUE_HOUR} 点）")
+        return None
+
+    reported = {}   # 资讯 id -> 刊登日期
+    for d, rep in issues.items():
+        for sec in rep["sections"]:
+            for row in sec["items"]:
+                for rid in [row["id"]] + [r["id"] for r in row.get("related", [])]:
+                    reported[rid] = min(d, reported.get(rid, d))
+
+    all_failed = (len(health["failed"]) >= health["sources"] or
+                  (health["aiBatches"] and health["aiFailed"] >= health["aiBatches"]))
     sections = []
-    for sec in config.DAILY_SECTIONS:
-        rows = sorted([i for i in recent if i["category"] == sec["category"]],
-                      key=lambda x: x["score"], reverse=True)[:5]
-        if not rows:
-            continue
-        sections.append({
-            "title": sec["title"], "icon": sec["icon"],
-            "items": [{"id": r["id"], "title": r["title"], "summary": r["summary"],
-                       "country": r["country"], "source": r["source"], "impact": r["impact"]}
-                      for r in rows],
-        })
-    report = {"date": today_str, "generatedAt": NOW.astimezone().isoformat(), "sections": sections}
-    os.makedirs(os.path.join(DATA_DIR, "daily-reports"), exist_ok=True)
-    path = os.path.join(DATA_DIR, "daily-reports", f"{today_str}.json")
-    with open(path, "w", encoding="utf-8") as f:
+    if not all_failed:
+        published = [i for i in all_items if i["id"] in reported]
+        fresh = sorted([i for i in all_items if i["featured"] and i["id"] not in reported],
+                       key=lambda x: x["score"], reverse=True)
+        events = []     # [(主报道, [同事件其他报道])]
+        for it in fresh:
+            group = next((g for g in events if same_event(g[0], it)), None)
+            if group:
+                group[1].append(it)
+            else:
+                events.append((it, []))
+        for sec in config.DAILY_SECTIONS:
+            rows = []
+            for it, related in [e for e in events if e[0]["category"] == sec["category"]][:config.DAILY_SECTION_MAX]:
+                row = {k: it.get(k, "") for k in ("id", "title", "summary", "country", "source", "sourceUrl",
+                                                  "sourceTier", "date", "impact", "impactNote")}
+                if related:
+                    row["related"] = [{k: r[k] for k in ("id", "title", "source", "sourceUrl")} for r in related]
+                prev = next((p for p in published if same_event(p, it)), None)
+                if prev:    # 可能是新进展也可能是转载，保留并标明，由读者判断
+                    row["followUpOf"] = {"title": prev["title"], "issue": reported[prev["id"]]}
+                rows.append(row)
+            if rows:
+                sections.append({"title": sec["title"], "icon": sec["icon"], "items": rows})
+
+    report = {
+        "date": date_str,
+        "generatedAt": local.isoformat(timespec="seconds"),
+        "status": "failed" if all_failed else "ok" if sections else "empty",
+        "failedSources": health["failed"],
+        "aiIncomplete": health["aiFailed"] > 0,
+        "sections": sections,
+    }
+    os.makedirs(reports_dir, exist_ok=True)
+    with open(os.path.join(reports_dir, f"{date_str}.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     return report
 
-def regenerate_bundle(news, daily):
+def write_daily_index(reports_dir):
+    """汇总最近若干期供网页读取。无 status 的是旧格式日报（逐日重复），不展示但保留原文件。"""
+    issues = load_issues(reports_dir)
+    recent = [issues[d] for d in sorted(issues, reverse=True) if "status" in issues[d]][:config.DAILY_INDEX_SIZE]
+    with open(os.path.join(DATA_DIR, "daily.json"), "w", encoding="utf-8") as f:
+        json.dump({"issues": recent}, f, ensure_ascii=False, indent=2)
+    return recent
+
+def regenerate_bundle(news, issues):
     with open(os.path.join(DATA_DIR, "countries.json"), encoding="utf-8") as f:
         countries = f.read().strip()
     with open(os.path.join(DATA_DIR, "bundle.js"), "w", encoding="utf-8") as f:
@@ -413,7 +499,7 @@ def regenerate_bundle(news, daily):
         f.write("window.__INSULATION_DATA__ = {\n")
         f.write("news: " + json.dumps(news, ensure_ascii=False) + ",\n")
         f.write("countries: " + countries + ",\n")
-        f.write("daily: " + json.dumps(daily, ensure_ascii=False) + "\n};\n")
+        f.write("daily: " + json.dumps({"issues": issues}, ensure_ascii=False) + "\n};\n")
 
 def main():
     if not API_KEY:
@@ -464,7 +550,7 @@ def main():
 
     news = {
         "lastUpdated": NOW.astimezone().isoformat(),
-        "dailyDate": NOW.strftime("%Y-%m-%d"),
+        "dailyDate": NOW.astimezone(TAIPEI).strftime("%Y-%m-%d"),
         "totalSources": len(config.RSS_SOURCES) + len(config.HTML_SOURCES) + len(config.GOOGLE_NEWS_QUERIES) + len(enabled_watch_sources),
         "items": merged,
     }
@@ -472,11 +558,15 @@ def main():
         json.dump(news, f, ensure_ascii=False, indent=2)
 
     print("=== 第5步 日报+打包 ===")
-    daily = generate_daily(merged)
-    regenerate_bundle(news, daily)
+    daily = generate_daily(merged, HEALTH, NOW, REPORTS_DIR)
+    regenerate_bundle(news, write_daily_index(REPORTS_DIR))
 
     featured = sum(1 for i in merged if i["featured"])
-    print(f"完成：新增 {len(new_items)} 条 | 库内共 {len(merged)} 条 | 精选 {featured} 条 | 日报 {len(daily['sections'])} 个版块")
+    print(f"完成：新增 {len(new_items)} 条 | 库内共 {len(merged)} 条 | 精选 {featured} 条")
+    if daily:
+        print(f"[日报] {daily['date']} 出刊：{sum(len(s['items']) for s in daily['sections'])} 条（{daily['status']}）")
+    if HEALTH["failed"]:
+        print(f"[来源异常] {len(HEALTH['failed'])}/{HEALTH['sources']}: " + "、".join(HEALTH["failed"]))
 
 if __name__ == "__main__":
     main()

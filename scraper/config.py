@@ -350,6 +350,11 @@ SUBSTANCE_FEATURED_BLOCK = ("low",)
 
 CATEGORIES = ["标准政策", "产品与材料", "市场价格", "工程应用", "企业展会", "技术观点"]
 
+# 日报：台北时间（UTC+8）几点后的首次运行出刊 / 每版块上限 / 网页展示最近几期
+DAILY_ISSUE_HOUR = 6
+DAILY_SECTION_MAX = 5
+DAILY_INDEX_SIZE = 14
+
 # 日报版块 ↔ 分类映射
 DAILY_SECTIONS = [
     {"title": "政策法规变动", "icon": "policy",  "category": "标准政策"},
