@@ -113,10 +113,24 @@ def parse_html_list(html_bytes, src):
         })
     return items
 
+_XML_ENTITIES = {b"amp", b"lt", b"gt", b"quot", b"apos"}
+
+def parse_xml(xml_bytes):
+    """先严格解析；失败则修复两类常见瑕疵再试：XML 声明前有空白、混入 &nbsp; 等 HTML 实体"""
+    try:
+        return ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        def to_char_ref(m):
+            char = html.unescape(m.group(0).decode("ascii"))
+            if m.group(1) in _XML_ENTITIES or char.startswith("&"):
+                return m.group(0)
+            return "".join(f"&#{ord(c)};" for c in char).encode("ascii")
+        return ET.fromstring(re.sub(rb"&([A-Za-z][A-Za-z0-9]*);", to_char_ref, xml_bytes.lstrip()))
+
 def parse_rss(xml_bytes, source_name, tier, source_type, tz_hours=0):
     items, undated = [], 0
     try:
-        root = ET.fromstring(xml_bytes)
+        root = parse_xml(xml_bytes)
     except ET.ParseError:
         print(f"[抓取异常] {source_name}: 返回内容不是有效 RSS")
         return items

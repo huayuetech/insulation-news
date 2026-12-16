@@ -126,6 +126,49 @@ RSS_SOURCES = [
         "sourceType": "企业官方",
         "trusted": True,      # 澳洲玻璃棉厂，ROCKWOOL 合作方
     },
+    # 第5批：澳大利亚（2026-12-16 接入，RSS 均已实测可用）
+    {
+        "name": "Insulation Australasia",
+        "url": "https://www.insulationaustralasia.org/index.php/media-advocacy/industry-news?format=feed&type=rss",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": True,      # 澳洲保温行业协会，约每月一条
+    },
+    {
+        "name": "Energy Efficiency Council (AU)",
+        "url": "https://eec.org.au/feed/",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": False,     # 各州节能补贴、建筑能效政策
+    },
+    {
+        "name": "Australian Passivhaus Association",
+        "url": "https://www.passivhausassociation.com.au/news?format=rss",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": False,     # 被动房、住宅能效政策
+    },
+    {
+        "name": "Master Builders Australia",
+        "url": "https://masterbuilders.com.au/feed/",
+        "tier": "T1.5",
+        "sourceType": "行业协会",
+        "trusted": False,     # 建筑商协会，NCC 规范与行业立场
+    },
+    {
+        "name": "The Fifth Estate",
+        "url": "https://thefifthestate.com.au/feed/",
+        "tier": "T2",
+        "sourceType": "行业媒体",
+        "trusted": False,     # 绿色建筑与能效政策
+    },
+    {
+        "name": "Sourceable",
+        "url": "https://sourceable.net/feed/",
+        "tier": "T2",
+        "sourceType": "行业媒体",
+        "trusted": False,     # 澳洲建筑业，规范争论
+    },
 ]
 
 # 无 RSS 但有规整新闻列表的网站：用正则提取条目，命名组 link/title/date 必填，desc 可选
@@ -277,6 +320,8 @@ GOOGLE_NEWS_QUERIES = [
     ("en", '("green building" OR "building code" OR "energy efficiency" OR insulation) (Saudi OR UAE OR Qatar OR Kuwait OR Oman) buildings'),
     ("en", '("building energy code" OR "green building" OR "energy efficiency") (Malaysia OR Thailand OR Indonesia) buildings'),
     ("en", '(insulation OR rockwool OR "glass wool") India (ECBC OR BIS OR plant OR building)'),
+    # 澳大利亚：NCC（国家建筑规范）修订与能效要求。注意：反倾销案（如 723 号玻璃棉案）此处搜不到，需直接看 ATRC 官网
+    ("en-AU", '("National Construction Code" OR "NCC 2025" OR NatHERS OR CodeMark) (insulation OR "energy efficiency")'),
     # 防火与工业保温
     ("en", '(cladding OR insulation) (combustible OR "non-combustible" OR "fire safety") building regulation'),
     ("en", '"pipe insulation" OR "industrial insulation" OR "cryogenic insulation"'),
@@ -286,6 +331,7 @@ GOOGLE_NEWS_QUERIES = [
 ]
 GOOGLE_NEWS_LOCALES = {
     "en": "hl=en-US&gl=US&ceid=US:en",
+    "en-AU": "hl=en-AU&gl=AU&ceid=AU:en",
     "th": "hl=th&gl=TH&ceid=TH:th",
     "id": "hl=id&gl=ID&ceid=ID:id",
 }
@@ -303,6 +349,8 @@ RELEVANCE_KEYWORDS = [
     "anti-dumping", "countervailing", "cbam", "carbon border", "saber", "saso",
     "esma", "conformity", "construction product", "safeguard investigation",
     "building code", "building regulation", "green mark", "gsas", "retrofit",
+    # 澳大利亚：国家建筑规范、住宅能效评级、被动房
+    "construction code", "ncc", "nathers", "7-star", "seven-star", "passive house", "passivhaus",
     # 当地语言：泰国/印尼语的"保温/隔热"
     "ฉนวน", "insulasi",
 ]
@@ -330,7 +378,8 @@ BLOCKED_TITLE_PATTERNS = [
 ]
 
 # 单次运行处理条数上限（控制 AI 成本与运行时间）
-MAX_ITEMS_PER_RUN = 60
+# 2026-12-16 由 60 上调：接入澳洲后排队约 74 条，60 会挤掉较早的资讯
+MAX_ITEMS_PER_RUN = 90
 # 每批送 AI 处理的条数
 AI_BATCH_SIZE = 8
 # 数据保留天数
