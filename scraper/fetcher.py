@@ -181,11 +181,17 @@ class PageFetcher:
 
 
 def looks_like_blocked(body):
-    """粗判返回的是拦截页而非正文。"""
+    """粗判返回的是拦截页/错误页而非正文。
+
+    jina 读者遇到目标站报错时会用 200 返回一段提示文字，形如
+    "Warning: Target URL returned error 403"，同样要判为失败再切通道。
+    """
     head = body[:4000].decode("utf-8", "ignore").lower()
     markers = ["access denied", "403 forbidden", "request blocked",
                "enable javascript and cookies", "are you a robot",
-               "bot detection", "captcha"]
+               "bot detection", "captcha",
+               "target url returned error", "error 403", "error 429", "error 404",
+               "this site is unreachable", "no content"]
     return any(m in head for m in markers)
 
 
