@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T07:17:05.734288+00:00",
+  "lastUpdated": "2026-12-16T07:46:47.346975+00:00",
   "dailyDate": "2026-12-16",
   "totalSources": 45,
   "items": [
@@ -893,6 +893,41 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "新型低导热塑料对保温材料行业的挑战"
+    },
+    {
+      "id": "20261211-aebc087b",
+      "title": "澳大利亚对华玻璃棉反倾销调查：马来西亚出口商PGF提交反对初步肯定裁定意见书",
+      "titleOriginal": "ATRC investigation 723 — Submission: Exporter - PGF Insulation Sdn. Bhd. - Submission on Opposition to preliminary affirmative determination [ pdf 185 KB ]",
+      "summary": "澳大利亚对华及马来西亚玻璃棉反倾销调查进入关键阶段，出口商提交反对意见，最终裁决预计2027年3月做出。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "AU",
+      "region": "大洋洲",
+      "source": "Australian Trade Remedies Commission",
+      "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-18-submission-exporter-pgf-insulation-sdn-bhd-submission-on-opposition-to-preliminary-affirmative-determination.pdf",
+      "sourceTier": "T1",
+      "sourceType": "官方源",
+      "date": "2026-12-11",
+      "firstSeen": "2026-12-16T15:46:47+08:00",
+      "score": 90,
+      "substance": "high",
+      "featured": true,
+      "impact": "high",
+      "impactNote": "直接影响中国玻璃棉对澳出口关税与市场准入",
+      "dimensions": {
+        "relevance": 28,
+        "authority": 25,
+        "timeliness": 10,
+        "businessValue": 15,
+        "marketImpact": 12
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "跟踪澳大利亚玻璃棉反倾销终裁进展"
     },
     {
       "id": "20261211-4283b5a6",
@@ -1888,6 +1923,111 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注迪拜大型住宅项目保温材料采购节点"
+    },
+    {
+      "id": "20261207-9ec19a67",
+      "title": "澳大利亚反倾销调查723号：进口商Simplee Green就中国玻璃棉产品提交意见书",
+      "titleOriginal": "ATRC investigation 723 — Submission: Importer - Simplee Green Pty Ltd - Submission on Investigation into glass wool insulation batts from China and Malaysia [ pdf 556 KB ]",
+      "summary": "澳大利亚对华玻璃棉反倾销案中，进口商提交意见书，可能影响终裁结果，出口商需关注抗辩进展。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "AU",
+      "region": "大洋洲",
+      "source": "Australian Trade Remedies Commission",
+      "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-17-submission-importer-simplee-green-pty-ltd-submission-on-investigation-into-glass-wool-insulation-batts-from-china-and-malaysia.pdf",
+      "sourceTier": "T1",
+      "sourceType": "官方源",
+      "date": "2026-12-07",
+      "firstSeen": "2026-12-16T15:46:47+08:00",
+      "score": 88,
+      "substance": "high",
+      "featured": true,
+      "impact": "high",
+      "impactNote": "直接影响中国玻璃棉对澳出口关税",
+      "dimensions": {
+        "relevance": 30,
+        "authority": 25,
+        "timeliness": 6,
+        "businessValue": 15,
+        "marketImpact": 12
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "跟踪澳大利亚反倾销调查723号进展"
+    },
+    {
+      "id": "20261207-7b365ca9",
+      "title": "澳大利亚发起对华及马来西亚玻璃棉反倾销调查（723号）",
+      "titleOriginal": "New ATRC investigation 723: Certain glass wool from China, Malaysia (Investigation)",
+      "summary": "澳大利亚正式对华玻璃棉启动反倾销调查，关键时间节点已公布，中国出口商需立即应对。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "AU",
+      "region": "大洋洲",
+      "source": "Australian Trade Remedies Commission",
+      "sourceUrl": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/723",
+      "sourceTier": "T1",
+      "sourceType": "官方源",
+      "date": "2026-12-07",
+      "firstSeen": "2026-12-16T15:46:47+08:00",
+      "score": 88,
+      "substance": "high",
+      "featured": true,
+      "impact": "high",
+      "impactNote": "直接威胁中国玻璃棉对澳出口",
+      "dimensions": {
+        "relevance": 30,
+        "authority": 25,
+        "timeliness": 6,
+        "businessValue": 15,
+        "marketImpact": 12
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "启动反倾销应对预案"
+    },
+    {
+      "id": "20261207-3873221e",
+      "title": "澳大利亚反倾销调查723号：进口商Consolidated Energy就申请人PAD提交意见书",
+      "titleOriginal": "ATRC investigation 723 — Submission: Importer - Consolidated Energy - Submission on Applicant PAD submission [ pdf 470 KB ]",
+      "summary": "澳大利亚对华玻璃棉反倾销案中，另一进口商提交意见书，反映行业内部博弈，出口商应关注。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "AU",
+      "region": "大洋洲",
+      "source": "Australian Trade Remedies Commission",
+      "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-15-submission-importer-consolidated-energy-submission-on-applicant-pad-submission.pdf",
+      "sourceTier": "T1",
+      "sourceType": "官方源",
+      "date": "2026-12-07",
+      "firstSeen": "2026-12-16T15:46:47+08:00",
+      "score": 86,
+      "substance": "high",
+      "featured": true,
+      "impact": "high",
+      "impactNote": "影响反倾销税率裁定",
+      "dimensions": {
+        "relevance": 30,
+        "authority": 25,
+        "timeliness": 6,
+        "businessValue": 14,
+        "marketImpact": 11
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "分析进口商意见对终裁影响"
     },
     {
       "id": "20261207-f6efc3dd",
