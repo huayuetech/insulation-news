@@ -191,11 +191,11 @@ def fetch_items(log=print):
     first_run = not known
 
     try:
-        # GitHub Actions 的美国 IP 常被政府站拒（本项目沙特站就是这种情况），云端优先走 jina；
-        # 本机直连更快且更省额度，默认直连优先
-        order = ("jina", "direct", "wayback") if os.environ.get("GITHUB_ACTIONS") \
-            else ("direct", "jina", "wayback")
-        pf = fetcher.PageFetcher(order=order, log=log)
+        # 通道顺序统一为 直连 → jina 读者 → Wayback。
+        # 直连实测（2026-12-16，本机日本出口）20/20 成功、中位 0.34 秒、内容指纹完全一致，
+        # 且拿到的是服务端原始 HTML；jina 是 IP 被限时的兜底（CI 的 GitHub 出口 IP 可能被拒）。
+        # 直连超时上限只给 12 秒，IP 被拦最多浪费 12 秒就切走。
+        pf = fetcher.PageFetcher(order=config.ATRC_CHANNEL_ORDER, log=log)
         page, ch = pf.fetch(CASE_LIST_URL)
         stats["channel"] = ch
     except Exception as e:

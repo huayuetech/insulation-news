@@ -253,6 +253,9 @@ ATRC_MAX_CASE_FETCH = 6
 ATRC_FIRST_RUN_DOC_LIMIT = 5
 # 案件页之间的礼貌间隔（秒）。官网连打几轮会掐断连接，静置几十秒才恢复
 ATRC_FETCH_INTERVAL = 4
+# 取页通道顺序（直连 → jina 读者 → Wayback）。直连实测 20/20 成功、0.34 秒；
+# IP 被限（GitHub 出口 IP）时 12 秒超时后自动切 jina
+ATRC_CHANNEL_ORDER = ("direct", "jina", "wayback")
 
 # 网页变化哨兵（T1 政府/标准源，无 RSS、页面结构乱，只监测"是否更新"不解析内容）
 # 变化后生成一条提醒资讯，由人工点进原文判断。content_selector 留空则用全文本去噪后比对。
