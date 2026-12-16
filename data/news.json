@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T07:46:47.346975+00:00",
+  "lastUpdated": "2026-12-16T09:53:36.489848+00:00",
   "dailyDate": "2026-12-16",
   "totalSources": 45,
   "items": [
@@ -2244,6 +2244,39 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "跟踪美国住宅保温市场增长趋势"
+    },
+    {
+      "id": "20261203-47327605",
+      "title": "欧盟对中国产轻质热敏纸征收反补贴税",
+      "titleOriginal": "Commission imposes duties on unfairly subsidised imports of lightweight thermal paper",
+      "summary": "欧盟对华轻质热敏纸加征反补贴税，虽非保温材料，但反映欧盟贸易保护趋势，需警惕类似政策波及保温材料。",
+      "category": "标准政策",
+      "materials": [],
+      "applications": [],
+      "country": "EU",
+      "region": "欧洲",
+      "source": "EU Commission Trade",
+      "sourceUrl": "https://policy.trade.ec.europa.eu/news/commission-imposes-duties-unfairly-subsidised-imports-lightweight-thermal-paper-2026-12-04_en",
+      "sourceTier": "T1",
+      "sourceType": "官方源",
+      "date": "2026-12-03",
+      "firstSeen": "2026-12-16T17:53:36+08:00",
+      "score": 43,
+      "substance": "high",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "贸易保护信号，需关注后续对保温材料影响",
+      "dimensions": {
+        "relevance": 5,
+        "authority": 25,
+        "timeliness": 6,
+        "businessValue": 3,
+        "marketImpact": 4
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "欧盟贸易壁垒趋势及对华保温材料出口风险"
     },
     {
       "id": "20261202-6996c120",
