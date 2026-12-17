@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T10:34:25+08:00",
+  "status": "ok",
+  "failedSources": [
+    "MEP Middle East",
+    "Construction Week Online"
+  ],
+  "aiIncomplete": false,
+  "sections": [
+    {
+      "title": "政策法规变动",
+      "icon": "policy",
+      "items": [
+        {
+          "id": "20261214-88c66367",
+          "title": "意大利环保组织提出EPBD IV指令实施标准建议",
+          "summary": "意大利能效法规趋严，推动建筑保温材料需求，出口商需关注合规。",
+          "country": "IT",
+          "source": "EU BUILD UP",
+          "sourceUrl": "https://build-up.ec.europa.eu/en/node/69908",
+          "sourceTier": "T1",
+          "date": "2026-12-14",
+          "impact": "high",
+          "impactNote": "意大利能效标准升级，利好保温出口"
+        },
+        {
+          "id": "20261209-4d4b77f7",
+          "title": "挪威和冰岛签署协议加入欧盟CBAM碳边境调节机制",
+          "summary": "CBAM扩至EEA，中国保温材料出口欧洲将面临碳成本核算，需提前布局低碳产品。",
+          "country": "EU",
+          "source": "EU Commission Taxation & Customs",
+          "sourceUrl": "https://taxation-customs.ec.europa.eu/news/norway-and-iceland-sign-agreement-join-cbam-common-central-platform-procurement-arrangement-2026-12-10_en",
+          "sourceTier": "T1",
+          "date": "2026-12-09",
+          "impact": "high",
+          "impactNote": "碳关税增加出口成本，需核算碳排放。"
+        },
+        {
+          "id": "20261211-aebc087b",
+          "title": "澳大利亚对华玻璃棉反倾销调查：马来西亚出口商PGF提交反对初步肯定裁定意见书",
+          "summary": "澳大利亚对华及马来西亚玻璃棉反倾销调查进入关键阶段，出口商提交反对意见，最终裁决预计2027年3月做出。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-18-submission-exporter-pgf-insulation-sdn-bhd-submission-on-opposition-to-preliminary-affirmative-determination.pdf",
+          "sourceTier": "T1",
+          "date": "2026-12-11",
+          "impact": "high",
+          "impactNote": "直接影响中国玻璃棉对澳出口关税与市场准入"
+        },
+        {
+          "id": "20261207-9ec19a67",
+          "title": "澳大利亚反倾销调查723号：进口商Simplee Green就中国玻璃棉产品提交意见书",
+          "summary": "澳大利亚对华玻璃棉反倾销案中，进口商提交意见书，可能影响终裁结果，出口商需关注抗辩进展。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-17-submission-importer-simplee-green-pty-ltd-submission-on-investigation-into-glass-wool-insulation-batts-from-china-and-malaysia.pdf",
+          "sourceTier": "T1",
+          "date": "2026-12-07",
+          "impact": "high",
+          "impactNote": "直接影响中国玻璃棉对澳出口关税"
+        },
+        {
+          "id": "20261207-7b365ca9",
+          "title": "澳大利亚发起对华及马来西亚玻璃棉反倾销调查（723号）",
+          "summary": "澳大利亚正式对华玻璃棉启动反倾销调查，关键时间节点已公布，中国出口商需立即应对。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://www.industry.gov.au/australian-trade-remedies-commission/current-cases-and-electronic-public-record-epr/723",
+          "sourceTier": "T1",
+          "date": "2026-12-07",
+          "impact": "high",
+          "impactNote": "直接威胁中国玻璃棉对澳出口"
+        }
+      ]
+    },
+    {
+      "title": "工程与应用案例",
+      "icon": "project",
+      "items": [
+        {
+          "id": "20261216-894dd047",
+          "title": "爱尔兰LDA与Cairn交付412套被动式住宅",
+          "summary": "爱尔兰大规模被动式住宅项目交付，推动高等级保温材料需求，为中国出口商创造订单机会。",
+          "country": "IE",
+          "source": "Business Post",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQa0FxaFVMRWxVUWxqWFkxazI1Qk0yU2dIYTZCVEhZdkdMRmtzVjVHQ0dwclVzSXJ3dC1LOHpYaGx2RHpBRVFHQkNJeGNpZ01kZUYyajhEUEo1ZC1IckVpbVdTTkRyX0xWaDRzV21BOUlDczlfeEJDZmdiT3c3djM5VzNxcDN0LTAwNDZ2UVpoMUN3LXlEZ2R2QllBOTM3anF4MUptdFZhRkZDc3JvNnh3NS1B?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-16",
+          "impact": "high",
+          "impactNote": "大型被动房项目落地，保温材料需求明确。"
+        },
+        {
+          "id": "20261214-5a5544a1",
+          "title": "英国格伦费尔火灾后检查引发卡迪夫项目重大消防工程",
+          "summary": "英国加强建筑消防检查，推动岩棉等不燃保温材料需求，利好中国出口商。",
+          "country": "GB",
+          "source": "Herald.Wales",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQUmVEVnlSTXVtaVpVb3Ixd2ZsMkQxRkVFeGw1UHhwRjdDZmlYVXZlWm03alBkZldQdURXdGRrQzN4ZUN4VmY1ZDVuZk5aemxsZmlKSl9FTVFBX0I3aUpHUU1rdE8xbnBGVTY1QnBFREFEdU8wdXZHSlVqZzNwR3VkdGNqWGFwTUwzdkRKM0R1NUNtWWZnS28xYWRfSFNfV1BBNGFocm9FQmQ0LUxJTmwtT3RjOUFWTEN1RWxtc3RZNDdPeFE4ei1pMw?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-14",
+          "impact": "high",
+          "impactNote": "英国消防法规趋严，岩棉需求上升"
+        },
+        {
+          "id": "20261216-7fa79516",
+          "title": "坎特伯雷三座塔楼因消防问题估值归零",
+          "summary": "英国高层建筑因消防问题估值归零，推动防火保温材料翻新需求，利好岩棉出口。",
+          "country": "GB",
+          "source": "Kent Online",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWmVxRklkVVBjM0lNVmxTSGctUWRnMmpTZXM1UG00RjVYdlp3alpsR3FLRFhqdFUyNUJ0MWx2d3dYY2QzYVNiTFVhbFFhelZxVnhOVTlJRUVscHNZa05iRlNFZndnLXNoYk9hRDFyQU52Ql9xTk85NXBLSDFna1k1NVZPUmt3VnhzenBnS3pHREd4NG1BbFVHdWRQSkhoUXFwSVBtaFY3ZWI1YWJMaHhFZg?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-16",
+          "impact": "high",
+          "impactNote": "消防整改催生岩棉翻新市场。"
+        },
+        {
+          "id": "20261211-e38583f7",
+          "title": "伍尔维奇与普拉姆斯特德市政塔楼需8900万英镑覆层翻新工程",
+          "summary": "英国两处市政塔楼因防火安全需巨额覆层翻新，为岩棉/玻璃棉外墙保温出口商创造明确工程采购机会。",
+          "country": "GB",
+          "source": "Murky Depths",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS1BWMHVfMEphUXRIbTRRZ3haWjl2SWZsanZDZ09OUElzaHU3NktjMk9udjgtM1gzVWdweFRXWEZkYmpMMDFuQ05aWWdIZHdBaXM1d0s4bUxLeFgzaC1MUUU4SzFFcGlTdTNxOWVWT1lkbWMtclN3d19EdDU4Nkkzd2lXV2p6Nk1KZ1lCTjEyVWZBSTdocFdYQU11OTIybFJ2LWN0MjgtZmJ2bS1lZml1ZU9ybExxQQ?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-11",
+          "impact": "high",
+          "impactNote": "8900万英镑翻新项目，直接拉动保温材料需求"
+        }
+      ]
+    },
+    {
+      "title": "企业与展会动态",
+      "icon": "company",
+      "items": [
+        {
+          "id": "20261216-51f16eac",
+          "title": "ROCKWOOL获准在英国建设第三座岩棉工厂",
+          "summary": "ROCKWOOL在英国扩建产能，反映岩棉需求增长，中国出口商需关注竞争加剧。",
+          "country": "GB",
+          "source": "Fire Safety Matters",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9nRUtsUC11Wk0zdThYZVUyRnoxSUlMbWxpZ2pYMkFIQlZYR1VYSHpBcVo5bzE0elVPT1FhdVZzbGlrdHNhbFJGNzkybG5vUGh2LUItaThOSDdUZnFkZDFQS0Q0N2dlV21zeGJlLU5IVXJQckF2?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-16",
+          "impact": "high",
+          "impactNote": "竞争对手扩产，可能影响中国岩棉出口份额。"
+        },
+        {
+          "id": "20261215-28de42f9",
+          "title": "可耐福计划投资2亿英镑在迪赛德建保温材料工厂",
+          "summary": "可耐福英国建厂信号，中国出口商需关注本地化竞争加剧。",
+          "country": "GB",
+          "source": "Deeside.com",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcTdlcVBXVFFOcWRLOTN6d1VocU1jSGhKUnNxT3hhTVJBTE82QUFfR3dUZjNkTXFPemxfNHc5dzRNM19kOEw3ekpfRTV1MzBJTm53T0g5emFFaHA5MDF2dlR4cjJIdXFuQ1RKOEd1ZFE0S0dUUmZqLXA3WEx3cXVjU1lvcm83SHRBYzBNN0NHYmlOVXd4Y0ZxbThVR1Y1c2pGMGVVVmg2QU5kQQ?oc=5",
+          "sourceTier": "T3",
+          "date": "2026-12-15",
+          "impact": "high",
+          "impactNote": "本地产能增加，出口竞争压力上升"
+        }
+      ]
+    }
+  ]
+}

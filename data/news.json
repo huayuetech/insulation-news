@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T19:58:10.430872+00:00",
+  "lastUpdated": "2026-12-17T02:34:25.052607+00:00",
   "dailyDate": "2026-12-17",
   "totalSources": 45,
   "items": [
@@ -108,6 +108,42 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "英国高层建筑消防改造保温材料需求"
+    },
+    {
+      "id": "20261216-c0f40d41",
+      "title": "澳大利亚NCC 2022审查：HIA呼吁简化建筑规范以降低住房成本",
+      "titleOriginal": "NCC review must deliver simpler, more affordable housing outcomes",
+      "summary": "澳大利亚政府就NCC 2022关键条款征求意见，HIA呼吁简化规范，可能影响保温材料合规要求。",
+      "category": "标准政策",
+      "materials": [
+        "玻璃棉",
+        "岩棉"
+      ],
+      "applications": [],
+      "country": "AU",
+      "region": "大洋洲",
+      "source": "Sourceable",
+      "sourceUrl": "https://sourceable.net/ncc-review-must-deliver-simpler-more-affordable-housing-outcomes/",
+      "sourceTier": "T2",
+      "sourceType": "行业媒体",
+      "date": "2026-12-16",
+      "firstSeen": "2026-12-17T10:34:25+08:00",
+      "score": 77,
+      "substance": "high",
+      "featured": true,
+      "impact": "medium",
+      "impactNote": "NCC修订可能调整保温标准，需关注合规变化。",
+      "dimensions": {
+        "relevance": 25,
+        "authority": 16,
+        "timeliness": 18,
+        "businessValue": 10,
+        "marketImpact": 8
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "跟踪NCC修订对保温材料出口的影响"
     },
     {
       "id": "20261216-f43d78c8",
@@ -358,6 +394,42 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "跟踪英国翻新政策与采购需求"
+    },
+    {
+      "id": "20261215-8521e7a2",
+      "title": "英国上诉法院确认《建筑安全法》包层保护条款的宽泛解释",
+      "titleOriginal": "Court of Appeal confirms broad interpretation of Building Safety Act cladding protections",
+      "summary": "英国法院对包层保护条款作宽泛解释，可能扩大建筑保温材料责任范围，影响出口合规风险。",
+      "category": "标准政策",
+      "materials": [
+        "岩棉",
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "GB",
+      "region": "欧洲",
+      "source": "DAC Beachcroft",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMndWeldSMG1JTHlQZ3BqQW5pdzlzUmJmM3RwMno2Z3V3cTFyYmpmejRGRUoyZXFGQnNGME5xRE1nRW5DWnBiNjlKRV9TdUF5V2dBX21sZ3BtRGV5bTJpRDZOQVpGbGhGYzVaQ2U0SkZIWTAzQVVwUTNSNGR6cmc1cDIzVDdJOTY5S0VGRDhtTFJ2U2EyZUlfRXJxdXZKZnJJTU1lSmZXd2JJLVg4eFdiYkhlaTRhdl82S3Mzb19aTnN2UVAwWU44SnUtTS1ob004bXc?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-12-15",
+      "firstSeen": "2026-12-17T10:34:25+08:00",
+      "score": 65,
+      "substance": "high",
+      "featured": false,
+      "impact": "medium",
+      "impactNote": "包层责任扩大，需评估出口产品合规性。",
+      "dimensions": {
+        "relevance": 22,
+        "authority": 10,
+        "timeliness": 18,
+        "businessValue": 8,
+        "marketImpact": 7
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "分析英国包层法规对保温材料出口的影响"
     },
     {
       "id": "20261215-6c372d3c",
@@ -1141,6 +1213,42 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "跟踪澳大利亚玻璃棉反倾销终裁进展"
+    },
+    {
+      "id": "20261211-e38583f7",
+      "title": "伍尔维奇与普拉姆斯特德市政塔楼需8900万英镑覆层翻新工程",
+      "titleOriginal": "Woolwich and Plumstead council tower blocks need £89m cladding work",
+      "summary": "英国两处市政塔楼因防火安全需巨额覆层翻新，为岩棉/玻璃棉外墙保温出口商创造明确工程采购机会。",
+      "category": "工程应用",
+      "materials": [
+        "岩棉",
+        "玻璃棉"
+      ],
+      "applications": [],
+      "country": "GB",
+      "region": "欧洲",
+      "source": "Murky Depths",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS1BWMHVfMEphUXRIbTRRZ3haWjl2SWZsanZDZ09OUElzaHU3NktjMk9udjgtM1gzVWdweFRXWEZkYmpMMDFuQ05aWWdIZHdBaXM1d0s4bUxLeFgzaC1MUUU4SzFFcGlTdTNxOWVWT1lkbWMtclN3d19EdDU4Nkkzd2lXV2p6Nk1KZ1lCTjEyVWZBSTdocFdYQU11OTIybFJ2LWN0MjgtZmJ2bS1lZml1ZU9ybExxQQ?oc=5",
+      "sourceTier": "T3",
+      "sourceType": "市场观察",
+      "date": "2026-12-11",
+      "firstSeen": "2026-12-17T10:34:25+08:00",
+      "score": 72,
+      "substance": "high",
+      "featured": true,
+      "impact": "high",
+      "impactNote": "8900万英镑翻新项目，直接拉动保温材料需求",
+      "dimensions": {
+        "relevance": 28,
+        "authority": 10,
+        "timeliness": 10,
+        "businessValue": 14,
+        "marketImpact": 10
+      },
+      "eventCluster": null,
+      "isMainEvent": true,
+      "relatedIds": [],
+      "topic": "英国高层建筑覆层翻新市场机会分析"
     },
     {
       "id": "20261211-ba091528",
@@ -3852,41 +3960,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注柬埔寨建筑节能政策进展"
-    },
-    {
-      "id": "20261116-019d3c3f",
-      "title": "HVACR World展会11月23-26日展示气候响应建筑方案",
-      "titleOriginal": "HVACR World to Showcase Climate-Responsive Building Solutions for MEASA from 23 to 26 November",
-      "summary": "中东暖通展汇聚5000+产品，关注节能与保温材料，为中国出口商提供展示与对接机会。",
-      "category": "企业展会",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "AE",
-      "region": "中东",
-      "source": "MEP Middle East",
-      "sourceUrl": "https://www.mepmiddleeast.com/events/hvacrworld-climate-build-solutions-measa",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-11-16",
-      "score": 72,
-      "substance": "high",
-      "featured": true,
-      "impact": "medium",
-      "impactNote": "中东展会提供B2B对接窗口",
-      "dimensions": {
-        "relevance": 22,
-        "authority": 16,
-        "timeliness": 18,
-        "businessValue": 9,
-        "marketImpact": 7
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "中东暖通展保温材料参展策略"
     }
   ]
 }
