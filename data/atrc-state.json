@@ -2,8 +2,9 @@
  "cases": {
   "723": {
    "commodity": "Certain glass wool",
-   "lastUpdated": "07/12/2026",
+   "lastUpdated": "17/12/2026",
    "docs": [
+    "19",
     "18",
     "17",
     "16",
@@ -55,6 +56,7 @@
    "goods": "Glass wool insulation products, being pre-formed segments, cut pieces, or rolls (commonly referred to as 'batts' or 'partition batts') of fibrous insulation material manufactured from glass fibres (commonly referred to as fibreglass or glass wool) or glass fibre variants/blends, suitable for thermal and/or acoustic insulation within buildings, with a declared density of between 6 and 48 kilograms per cubic metre and a thickness of between 50 and 300 millimetres (inclusive). Where the goods have a declared thermal resistance (R-value), the R-value is not less than R1.2 and not greater than R8.0",
    "country": "China, Malaysia",
    "caseType": "Investigation",
+   "skipped": false,
    "firstSeen": "2026-12-16"
   },
   "693": {
