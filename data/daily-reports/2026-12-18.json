@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T09:34:08+08:00",
+  "status": "ok",
+  "failedSources": [
+    "MEP Middle East",
+    "Construction Week Online",
+    "EU BUILD UP"
+  ],
+  "aiIncomplete": false,
+  "sections": [
+    {
+      "title": "政策法规变动",
+      "icon": "policy",
+      "items": [
+        {
+          "id": "20261217-55d58174",
+          "title": "澳大利亚ATRC对华玻璃棉反倾销调查723号案：CSR提交联邦法院程序意见书",
+          "summary": "澳大利亚对华玻璃棉反倾销调查进入司法程序，出口商需关注终裁时间节点及应对策略。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-19-submission-applicant-csr-building-products-ltd-submission-on-federal-court-proceedings.pdf",
+          "sourceTier": "T1",
+          "date": "2026-12-17",
+          "impact": "high",
+          "impactNote": "直接影响对澳玻璃棉出口，需积极应诉",
+          "related": [
+            {
+              "id": "20261207-3873221e",
+              "title": "澳大利亚反倾销调查723号：进口商Consolidated Energy就申请人PAD提交意见书",
+              "source": "Australian Trade Remedies Commission",
+              "sourceUrl": "https://www.industry.gov.au/sites/default/files/atrc/public-record/2026-12/723-15-submission-importer-consolidated-energy-submission-on-applicant-pad-submission.pdf"
+            }
+          ]
+        },
+        {
+          "id": "20261120-3db242ed",
+          "title": "澳大利亚对华玻璃棉保温毡反倾销调查（案件723）",
+          "summary": "澳大利亚反倾销委员会启动对华及马来西亚玻璃棉保温毡的反倾销和反补贴调查，直接影响中国出口商对澳出口。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPM3hQX3ZwZENzdHBETU5CTW1PZnVDSkRodTZXazNHeFNUZEp3ZDhqVENDZXc5NEhQRlF6WTBIbDhVV3pzWVpIcFpQV0dCUW1fUUZOWVA2SjlhN05aUGZCMWlBWmtvTTdrZmhRX0lFOHJJazU1TU5sNWxteXBWMTlHMnU1emFJeDVHY20tM1hfM0tOM01NY0xISTJ3aExENkYzNU1oSXRwZXZTbWY0S0htazNCWHVGNDZhSEh3YXFRZURreTdmRG44VWREVUdvMnhmdEJ3ZlhvRFlZVmUxLXBhNVdYYkZIYmpUYkYwWW1RUlk4bjJsazVoblpWYmJsLUdFVlVGcXJmMVVzWmwxeTA1TzBhX2VNSC1YQmNOMGtoYkhVdHlHVXE1Y0ZhWTlTQnQwdWx5cVpKNW0?oc=5",
+          "sourceTier": "T1",
+          "date": "2026-11-20",
+          "impact": "high",
+          "impactNote": "直接贸易壁垒，需立即应对调查。"
+        },
+        {
+          "id": "20261119-0fb9ca57",
+          "title": "澳洲贸易救济委员会发布一份玻璃棉相关文件（标题未识别）",
+          "summary": "官网文件未标注标题，内容未经识别，可能与 723 号玻璃棉反倾销案有关，请打开原文确认。",
+          "country": "AU",
+          "source": "Australian Trade Remedies Commission",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNZ0liY0hYdlBCUGtyU0Zpd2F6N2YxR3hLOEt4RzNqNDVjZ1BkenJLakpLLTZySVhLbWdieDBtUTBSaDNFNUFGMkxacFJHd2F1cHJGanVDMUZVZDdxZ1M1V3BpekFwQ0p0bkJZUEoteHRjeHRndFAtZGhDVE9lTEZVbG85SGxfQ0JDTWZsZkJHMUQxS0Q1dEU2SHFWMmdFU2UzOWxqNFVPLUVvRjN1ZFM3OTA0WHJzMEtpYzJveEN5R2pmWmpqYTlmNXJ0ZVU0bnkwRXc1Vmxra3B1dDVvRWJvbHVXRnFpWUVXcEZrcE9NY0pmUVpxSkFNZ2ROX3pBRE04VTJOeVVNWTcxOHM2Q0k1N1p6d0ZmNmhKX1doSXk4UUo2c2MxeFpLVQ?oc=5",
+          "sourceTier": "T1",
+          "date": "2026-11-19",
+          "impact": "high",
+          "impactNote": "内容待人工确认"
+        },
+        {
+          "id": "20261217-a26e8e83",
+          "title": "维多利亚州及联邦政府拟降低住房能效标准，引发行业担忧",
+          "summary": "澳大利亚维多利亚州及联邦政府可能降低住房能效标准，或减少对保温材料的需求。",
+          "country": "AU",
+          "source": "The Fifth Estate",
+          "sourceUrl": "https://thefifthestate.com.au/business/notes-from-the-future-victoria-is-down-down-like-woolies-coles-but-so-too-the-feds-on-housing/",
+          "sourceTier": "T2",
+          "date": "2026-12-17",
+          "impact": "high",
+          "impactNote": "能效标准降低将直接削弱保温材料市场"
+        },
+        {
+          "id": "20261214-ceaa5e55",
+          "title": "德国能效顾问调查：补贴引导业主优先更换供暖而非围护结构节能改造",
+          "summary": "德国补贴政策偏向供暖，围护结构改造滞后，短期不利保温材料需求。",
+          "country": "DE",
+          "source": "BuVEG Germany",
+          "sourceUrl": "https://buveg.de/pressemeldungen/energieberater-umfrage-2026-foerderung-lenkt-eigentuemer-zur-neuen-heizung-statt-zur-energetischen-sanierung-der-gebaeudehuelle/",
+          "sourceTier": "T1.5",
+          "date": "2026-12-14",
+          "impact": "medium",
+          "impactNote": "德国围护结构改造需求受抑制"
+        }
+      ]
+    },
+    {
+      "title": "产品与材料动态",
+      "icon": "product",
+      "items": [
+        {
+          "id": "20261217-7a4456de",
+          "title": "巴斯夫在路德维希港投产1万吨/年粘土基矿物保温泡沫工厂",
+          "summary": "巴斯夫新建年产1万吨粘土基保温泡沫工厂，产能翻四倍，对玻璃棉、岩棉形成替代竞争。",
+          "country": "DE",
+          "source": "Global Insulation",
+          "sourceUrl": "https://www.globalinsulation.com/news/2264-basf-commissions-10-000t-yr-ludwigshafen-clay-based-mineral-insulation-foam-plant",
+          "sourceTier": "T2",
+          "date": "2026-12-17",
+          "impact": "high",
+          "impactNote": "新型矿物泡沫材料可能抢占传统保温材料份额"
+        }
+      ]
+    }
+  ]
+}
