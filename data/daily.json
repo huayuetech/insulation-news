@@ -1,6 +1,21 @@
 {
   "issues": [
     {
+      "date": "2026-12-19",
+      "generatedAt": "2026-12-19T09:26:05+08:00",
+      "status": "failed",
+      "failedSources": [
+        "Middle East Construction News",
+        "Enviliance ASIA",
+        "Singapore Green Building Council",
+        "Insulation Australasia",
+        "Energy Efficiency Council (AU)",
+        "GORD Qatar"
+      ],
+      "aiIncomplete": true,
+      "sections": []
+    },
+    {
       "date": "2026-12-18",
       "generatedAt": "2026-12-18T09:34:08+08:00",
       "status": "ok",
