@@ -1,14 +1,10 @@
 {
   "date": "2026-12-19",
-  "generatedAt": "2026-12-19T09:26:05+08:00",
+  "generatedAt": "2026-12-19T23:30:22+08:00",
   "status": "failed",
   "failedSources": [
-    "Middle East Construction News",
-    "Enviliance ASIA",
-    "Singapore Green Building Council",
-    "Insulation Australasia",
-    "Energy Efficiency Council (AU)",
-    "GORD Qatar"
+    "MEP Middle East",
+    "Construction Week Online"
   ],
   "aiIncomplete": true,
   "sections": []
