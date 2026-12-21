@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-21",
+      "generatedAt": "2026-12-21T09:22:55+08:00",
+      "status": "failed",
+      "failedSources": [
+        "MEP Middle East",
+        "The Investor (Vietnam)",
+        "Construction Week Online"
+      ],
+      "aiIncomplete": true,
+      "sections": []
+    },
+    {
       "date": "2026-12-20",
       "generatedAt": "2026-12-20T23:43:25+08:00",
       "status": "failed",

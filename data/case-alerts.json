@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:44:01+00:00",
+  "updatedAt": "2026-12-21T01:23:27+00:00",
   "alerts": [
     {
       "caseNo": "723",
@@ -15,35 +15,35 @@
           "key": "initiation",
           "label": "立案",
           "date": "2026-10-23",
-          "daysLeft": -58,
+          "daysLeft": -59,
           "state": "done"
         },
         {
           "key": "initialSubmissions",
           "label": "初始材料递交截止",
           "date": "2026-11-30",
-          "daysLeft": -20,
+          "daysLeft": -21,
           "state": "done"
         },
         {
           "key": "pad",
           "label": "初步肯定裁定 PAD 最早日",
           "date": "2026-12-22",
-          "daysLeft": 2,
+          "daysLeft": 1,
           "state": "upcoming"
         },
         {
           "key": "sef",
           "label": "事实声明 SEF 最迟日",
           "date": "2027-02-10",
-          "daysLeft": 52,
+          "daysLeft": 51,
           "state": "upcoming"
         },
         {
           "key": "finalRec",
           "label": "终裁建议最迟日",
           "date": "2027-03-29",
-          "daysLeft": 99,
+          "daysLeft": 98,
           "state": "upcoming"
         }
       ],
@@ -51,7 +51,7 @@
         "key": "pad",
         "label": "初步肯定裁定 PAD 最早日",
         "date": "2026-12-22",
-        "daysLeft": 2,
+        "daysLeft": 1,
         "state": "upcoming"
       },
       "allPassed": false
