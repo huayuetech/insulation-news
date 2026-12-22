@@ -2,8 +2,11 @@
  "cases": {
   "723": {
    "commodity": "Certain glass wool",
-   "lastUpdated": "18/12/2026",
+   "lastUpdated": "22/12/2026",
    "docs": [
+    "23",
+    "22",
+    "21",
     "20",
     "19",
     "18",
@@ -45,12 +48,12 @@
     {
      "key": "sef",
      "label": "事实声明 SEF 最迟日",
-     "date": "2027-02-10"
+     "date": "2027-08-13"
     },
     {
      "key": "finalRec",
      "label": "终裁建议最迟日",
-     "date": "2027-03-29"
+     "date": "2027-10-08"
     }
    ],
    "applicant": "CSR Building Products Ltd & Fletcher Insulation Pty Ltd",
