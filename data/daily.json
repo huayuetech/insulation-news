@@ -1,6 +1,17 @@
 {
   "issues": [
     {
+      "date": "2026-12-23",
+      "generatedAt": "2026-12-23T10:38:18+08:00",
+      "status": "failed",
+      "failedSources": [
+        "MEP Middle East",
+        "Construction Week Online"
+      ],
+      "aiIncomplete": true,
+      "sections": []
+    },
+    {
       "date": "2026-12-22",
       "generatedAt": "2026-12-22T11:22:46+08:00",
       "status": "failed",

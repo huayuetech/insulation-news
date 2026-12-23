@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T17:36:39.934086+00:00",
+  "lastUpdated": "2026-12-23T02:38:18.985879+00:00",
   "dailyDate": "2026-12-23",
   "totalSources": 45,
   "items": [
@@ -3652,74 +3652,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注喷涂泡沫与吹入式保温增速差异"
-    },
-    {
-      "id": "20261122-f771955b",
-      "title": "曾被禁数十年的建筑材料重返美国住宅，保温性能是混凝土的15倍且可储存CO₂",
-      "titleOriginal": "Once Banned for Decades, This Building Material Returns to U.S. Homes With 15x Concrete’s Insulation and CO₂ Storage",
-      "summary": "一种高性能保温材料重返美国市场，性能远超传统材料，为中国出口商提供新市场机会。",
-      "category": "产品与材料",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "US",
-      "region": "北美",
-      "source": "The Daily Galaxy",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQU2E1RlRtV1NPNEZ6a2NTT3VBako0VlR3aDlQQlpoYU1zWHlQRVJxd3dSM3kxSkdlSVBUc1I4NnQ3MVpHY2RySnFZd0FDUFl6ZzJGVzlNTnRNcThuckNQVVY4VG9DWWV5bVN4dExhWlZxSTZDUFAzY2xmS1RBaXJhY1l4Zw?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-22",
-      "score": 60,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "可能开辟美国高端保温材料新需求",
-      "dimensions": {
-        "relevance": 25,
-        "authority": 10,
-        "timeliness": 18,
-        "businessValue": 10,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注该材料具体类型及美国市场准入"
-    },
-    {
-      "id": "20261122-b3997f00",
-      "title": "欧盟委员会对特定复合材料进口启动保障措施调查",
-      "titleOriginal": "Commission initiates safeguard investigation into imports of certain composites",
-      "summary": "欧盟对复合材料启动保障调查，虽非直接针对保温材料，但需警惕贸易保护措施向建材领域蔓延。",
-      "category": "标准政策",
-      "materials": [],
-      "applications": [],
-      "country": "EU",
-      "region": "欧洲",
-      "source": "EU Commission Trade",
-      "sourceUrl": "https://policy.trade.ec.europa.eu/news/commission-initiates-safeguard-investigation-imports-certain-composites-2026-11-23_en",
-      "sourceTier": "T1",
-      "sourceType": "官方源",
-      "date": "2026-11-22",
-      "firstSeen": "2026-12-16T15:01:04+08:00",
-      "score": 51,
-      "substance": "high",
-      "featured": false,
-      "impact": "low",
-      "impactNote": "间接信号，需关注后续是否扩大范围",
-      "dimensions": {
-        "relevance": 12,
-        "authority": 25,
-        "timeliness": 6,
-        "businessValue": 3,
-        "marketImpact": 5
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "监测欧盟建材类贸易救济措施动态"
     }
   ]
 }
