@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T17:16:46.392966+00:00",
+  "lastUpdated": "2026-12-26T02:26:28.560596+00:00",
   "dailyDate": "2026-12-26",
   "totalSources": 45,
   "items": [
@@ -3513,110 +3513,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注加沙重建对保温材料的潜在需求"
-    },
-    {
-      "id": "20261125-fe7b4320",
-      "title": "urbanest金丝雀码头成为世界最高被动式房屋认证建筑",
-      "titleOriginal": "urbanest Canary Wharf becomes the world's tallest fully Passivhaus-certified building",
-      "summary": "世界最高被动式房屋认证建筑落成，推动高性能保温材料需求，利好中国出口商高端产品。",
-      "category": "工程应用",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "GB",
-      "region": "欧洲",
-      "source": "UCL | University College London",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUkNrbXF6VWVBanlnd2NxMms0cldieEFFdUNXUXI0a3BHbzJsMlB2NExrQnpvZEhpMlRYQXNLbl9vSkZ4b0Z3ZENJS2EzYy1IcGJZeEVyN29mcDJ0WGtMX0d3czNJVk1iSTExRGc0ZXpUTkN0YW5HWm9QT1oyTXNuaTVyQVFLWHdWU1otaGNZMFVEUFIxanpSVzh3Q2MxRWVkYzFVSnFWT2FVNUFIeFcyMW1OSjZJejdLaU82UW9KVDBseThtQXlRWmF4Y2NkUQ?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-25",
-      "score": 69,
-      "substance": "high",
-      "featured": false,
-      "impact": "high",
-      "impactNote": "高端保温材料需求信号",
-      "dimensions": {
-        "relevance": 25,
-        "authority": 10,
-        "timeliness": 14,
-        "businessValue": 12,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注被动式房屋保温材料标准"
-    },
-    {
-      "id": "20261125-fb7617cb",
-      "title": "洛科威集团2026年第三季度财报：能源成本超预期致利润率下调",
-      "titleOriginal": "ROCKWOOL releases Q3 2026 results",
-      "summary": "全球岩棉龙头洛科威因能源成本高企下调利润率，可能影响其定价策略，为中国出口商创造竞争窗口。",
-      "category": "市场价格",
-      "materials": [
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "GLOBAL",
-      "region": "全球",
-      "source": "ROCKWOOL Group",
-      "sourceUrl": "https://www.rockwool.com/group/about-us/news/2026/q3-2026-results/",
-      "sourceTier": "T2",
-      "sourceType": "企业官方",
-      "date": "2026-11-25",
-      "firstSeen": "2026-12-16T15:01:04+08:00",
-      "score": 65,
-      "substance": "high",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "竞争对手成本压力或提升中国产品价格优势",
-      "dimensions": {
-        "relevance": 25,
-        "authority": 16,
-        "timeliness": 6,
-        "businessValue": 9,
-        "marketImpact": 9
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注洛科威后续是否提价及市场反应"
-    },
-    {
-      "id": "20261125-d2701b35",
-      "title": "玻璃棉保温材料市场概览报告",
-      "titleOriginal": "Glass Wool Insulation Market Overview",
-      "summary": "市场报告概述玻璃棉保温材料市场，但缺乏具体数据，对中国出口商参考价值有限。",
-      "category": "市场价格",
-      "materials": [
-        "玻璃棉"
-      ],
-      "applications": [],
-      "country": "GLOBAL",
-      "region": "全球",
-      "source": "Market Growth Reports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOajBQZmVkMDRwTFZ3Qlhpd2dLbE5DQWEzN3FydzM5MUtJdUkwNG9jdTl5eHJNUGF4eVZfMlRkMFVlVWFNanJHT2VLXzRtQUhzc28wOGxCM2J6Y1RKdUltRlUxMVBFXzVMTDZhUnBfNUloQ0ZiUm5FUWhjUVRXY3lOMDE1YWhaZGFkSkpmdFFtQQ?oc=5",
-      "sourceTier": "T3",
-      "sourceType": "市场观察",
-      "date": "2026-11-25",
-      "score": 12,
-      "substance": "low",
-      "featured": false,
-      "impact": "low",
-      "impactNote": "",
-      "dimensions": {
-        "relevance": 10,
-        "authority": 10,
-        "timeliness": 6,
-        "businessValue": 2,
-        "marketImpact": 3
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "可忽略，缺乏实质数据"
     }
   ]
 }
