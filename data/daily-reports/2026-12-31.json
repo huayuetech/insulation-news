@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T10:51:05+08:00",
+  "status": "failed",
+  "failedSources": [
+    "Middle East Construction News",
+    "Enviliance ASIA",
+    "Singapore Green Building Council",
+    "Fletcher Insulation",
+    "Insulation Australasia",
+    "Energy Efficiency Council (AU)",
+    "EU BUILD UP",
+    "EU BUILD UP",
+    "GORD Qatar",
+    "ABCB"
+  ],
+  "aiIncomplete": true,
+  "sections": []
+}
