@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T17:58:17.494928+00:00",
+  "lastUpdated": "2027-01-01T02:55:37.117795+00:00",
   "dailyDate": "2027-01-01",
   "totalSources": 45,
   "items": [
@@ -3060,42 +3060,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "关注越南火电项目保温材料招标"
-    },
-    {
-      "id": "20261201-776b74fb",
-      "title": "澳大利亚租赁住房能效标准需提高",
-      "titleOriginal": "Australia’s rental energy standards must aim higher than the bare minimum",
-      "summary": "澳媒呼吁提高租赁住房隔热标准，可能推动保温材料强制升级，利好中国保温材料出口。",
-      "category": "标准政策",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "AU",
-      "region": "大洋洲",
-      "source": "The Fifth Estate",
-      "sourceUrl": "https://thefifthestate.com.au/innovation/residential-2/australias-rental-energy-standards-must-aim-higher-than-the-bare-minimum/",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-12-01",
-      "firstSeen": "2026-12-16T15:01:04+08:00",
-      "score": 52,
-      "substance": "medium",
-      "featured": false,
-      "impact": "medium",
-      "impactNote": "租赁住房标准升级将扩大保温需求",
-      "dimensions": {
-        "relevance": 22,
-        "authority": 16,
-        "timeliness": 6,
-        "businessValue": 9,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注澳洲租赁住房隔热政策动向"
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T10:55:37+08:00",
+  "status": "failed",
+  "failedSources": [
+    "MEP Middle East",
+    "Construction Week Online",
+    "EU BUILD UP",
+    "EU BUILD UP",
+    "ABCB",
+    "Google News: site:industry.gov.au (\"glass wool\" OR gl"
+  ],
+  "aiIncomplete": true,
+  "sections": []
+}
