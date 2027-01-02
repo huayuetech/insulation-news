@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T18:20:37.319969+00:00",
+  "lastUpdated": "2027-01-02T02:45:47.666085+00:00",
   "dailyDate": "2027-01-02",
   "totalSources": 45,
   "items": [
@@ -3025,41 +3025,6 @@
       "isMainEvent": true,
       "relatedIds": [],
       "topic": "欧盟贸易壁垒趋势及对华保温材料出口风险"
-    },
-    {
-      "id": "20261202-6996c120",
-      "title": "越南政府要求扫清乌门II火电项目障碍",
-      "titleOriginal": "Vietnam government seeks to remove hurdles to O Mon II thermal power plant project",
-      "summary": "越南政府推动乌门II火电项目，可能带动保温材料需求，利好中国出口商跟进。",
-      "category": "工程应用",
-      "materials": [
-        "玻璃棉",
-        "岩棉"
-      ],
-      "applications": [],
-      "country": "VN",
-      "region": "东南亚",
-      "source": "The Investor (Vietnam)",
-      "sourceUrl": "https://theinvestor.vn/vietnam-government-seeks-to-remove-hurdles-to-o-mon-ii-thermal-power-plant-project-d20570.html",
-      "sourceTier": "T2",
-      "sourceType": "行业媒体",
-      "date": "2026-12-02",
-      "score": 76,
-      "substance": "high",
-      "featured": true,
-      "impact": "medium",
-      "impactNote": "火电项目推进将增加保温材料采购",
-      "dimensions": {
-        "relevance": 22,
-        "authority": 16,
-        "timeliness": 20,
-        "businessValue": 10,
-        "marketImpact": 8
-      },
-      "eventCluster": null,
-      "isMainEvent": true,
-      "relatedIds": [],
-      "topic": "关注越南火电项目保温材料招标"
     }
   ]
 }

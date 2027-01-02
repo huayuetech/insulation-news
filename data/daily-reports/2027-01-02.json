@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T10:45:47+08:00",
+  "status": "failed",
+  "failedSources": [
+    "MEP Middle East",
+    "Construction Week Online",
+    "EU BUILD UP",
+    "EU BUILD UP",
+    "ABCB"
+  ],
+  "aiIncomplete": true,
+  "sections": []
+}

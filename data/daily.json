@@ -1,6 +1,20 @@
 {
   "issues": [
     {
+      "date": "2027-01-02",
+      "generatedAt": "2027-01-02T10:45:47+08:00",
+      "status": "failed",
+      "failedSources": [
+        "MEP Middle East",
+        "Construction Week Online",
+        "EU BUILD UP",
+        "EU BUILD UP",
+        "ABCB"
+      ],
+      "aiIncomplete": true,
+      "sections": []
+    },
+    {
       "date": "2027-01-01",
       "generatedAt": "2027-01-01T10:55:37+08:00",
       "status": "failed",
@@ -175,17 +189,6 @@
     {
       "date": "2026-12-20",
       "generatedAt": "2026-12-20T23:43:25+08:00",
-      "status": "failed",
-      "failedSources": [
-        "MEP Middle East",
-        "Construction Week Online"
-      ],
-      "aiIncomplete": true,
-      "sections": []
-    },
-    {
-      "date": "2026-12-19",
-      "generatedAt": "2026-12-19T23:30:22+08:00",
       "status": "failed",
       "failedSources": [
         "MEP Middle East",
